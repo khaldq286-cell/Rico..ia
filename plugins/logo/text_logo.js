@@ -9,7 +9,7 @@ let handler = async (m, { conn, text, command }) => {
       `⦑ ➊ ⦒ ⦂ .${command} ↜ ⟦ النص ⟧\n` +
       `⦑ ➋ ⦒ ⦂ مثال ↜ ⟦ .${command} venom ⟧\n\n` +
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+      `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`
     );
 
   let effect = "";
@@ -42,7 +42,7 @@ let handler = async (m, { conn, text, command }) => {
         `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
         `⦑ ➊ ⦒ ⦂ ${command}\n\n` +
         `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-        `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+        `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`
       );
   }
 
@@ -90,7 +90,7 @@ let handler = async (m, { conn, text, command }) => {
           `⦑ ➊ ⦒ ⦂ النص ↜ ⟦ ${text} ⟧\n` +
           `⦑ ➋ ⦒ ⦂ التأثير ↜ ⟦ ${effect} ⟧\n\n` +
           `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-          `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`,
+          `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`,
       },
       { quoted: global.reply_status || m }
     );
@@ -100,7 +100,7 @@ let handler = async (m, { conn, text, command }) => {
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
       `⦑ ➊ ⦒ ⦂ ${error.message}\n\n` +
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+      `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`
     );
   }
 };
