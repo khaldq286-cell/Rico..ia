@@ -51,7 +51,7 @@ const handler = async (m, { conn, cli, command }) => {
           `\u200F⦑ ➊ ⦒ ⦂ رد على رسالة العضو أو منشنه\n` +
           `\u200F⦑ ➋ ⦒ ⦂ .${command} @العضو ↜ ⟦ تصفير جميع الإنذارات ⟧\n\n` +
           `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-          `\u200E> ⦂ 𝐫𝐞𝐳𝐞 ↚ by : 𝐕𝐈𝐈𝟕 ╷`,
+          `\u200E> ⦂ 𝐫𝐢𝐜𝐨 ↚ by : 𝐑𝐈𝐂𝐎 ╷`,
         contextInfo: cli?.config?.info?.channel,
       },
       { quoted: m }
@@ -92,7 +92,7 @@ const handler = async (m, { conn, cli, command }) => {
         `⦑ 👤 ⦒ ⦂ @${target.split("@")[0].split(":")[0]}\n` +
         `⦑ 📊 ⦒ ⦂ الإنذارات الآن ↜ ⟦ 0 من 3 ⟧\n\n` +
         `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-        `> ⦂ 𝐫𝐞𝐳𝐞 ↚ by : 𝐕𝐈𝐈𝟕 ╷`,
+        `> ⦂ 𝐫𝐢𝐜𝐨 ↚ by : 𝐑𝐈𝐂𝐎 ╷`,
       mentions: [target],
       contextInfo: cli?.config?.info?.channel,
     },
