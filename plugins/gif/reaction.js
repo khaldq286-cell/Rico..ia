@@ -93,7 +93,7 @@ let handler = async (m, { conn, command }) => {
       `⦑ ➊ ⦒ ⦂ .${command} @شخص ↜ ⟦ لعمل ${command} ⟧\n` +
       `⦑ ➋ ⦒ ⦂ مثال ↜ ⟦ .${command} @user ⟧\n\n` +
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+      `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`
     );
 
   const apiKey = commandMap[command][0];
@@ -133,7 +133,7 @@ let handler = async (m, { conn, command }) => {
           `⦑ ➊ ⦒ ⦂ من ↜ ⟦ @${m.sender.split("@")[0]} ⟧\n` +
           `⦑ ➋ ⦒ ⦂ إلى ↜ ⟦ @${mentioned.split("@")[0]} ⟧\n\n` +
           `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-          `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`,
+          `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`,
         mentions: [m.sender, mentioned],
       },
       { quoted: m }
@@ -148,7 +148,7 @@ let handler = async (m, { conn, command }) => {
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
       `⦑ ➊ ⦒ ⦂ ${error.message}\n\n` +
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+      `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`
     );
   }
 };
