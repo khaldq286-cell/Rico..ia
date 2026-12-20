@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة المطور</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400..900&display=swap');
+:root{
+  --bg:#120B1A;--card:#1D112B;--line:#4C2E6E;--text:#F8FAFC;--muted:#B9AECB;
+  --accent:#7C4DFF;--accent2:#A78BFA;--ok:#22C55E;--bad:#EF4444;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;background-color:#120B1A;color:var(--text);font-family:"Cairo","Tajawal",sans-serif}
+body{padding:14px 10px 22px;background-image:radial-gradient(circle at 50% 0%,#2A183D 0%,#140B1D 62%,#0C0612 100%);background-attachment:fixed}
+.hidden{display:none!important}
+.wrap{width:100%;max-width:440px;margin:0 auto;display:flex;flex-direction:column;gap:10px;align-items:center}
+header{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:16px;border:2px solid var(--line);background-color:#1D112B;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.brand{display:flex;align-items:center;gap:9px}
+.logo{width:36px;height:36px;border-radius:11px;background-color:#2D1A45;border:1.5px solid var(--accent);display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(124,77,255,.25);font-size:18px}
+h1{font-size:19px;font-weight:900}
+h2{font-size:15px;font-weight:800;margin-bottom:10px;color:var(--text)}
+.card{width:100%;background-color:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.center{text-align:center;max-width:360px;margin:12vh auto 0;display:flex;flex-direction:column;gap:12px;align-items:center;width:100%}
+.sub{color:var(--muted);font-size:14px}
+.stats{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.stat{background-color:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px;text-align:center;box-shadow:0 6px 14px rgba(0,0,0,.4)}
+.stat b{display:block;font-size:22px;margin-top:4px;color:var(--accent2)}
+.stat span{color:var(--muted);font-size:12px}
+.row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.row:last-child{border-bottom:none}
+.row .grow{flex:1;min-width:0;overflow-wrap:anywhere}
+.muted{color:var(--muted);font-size:13px}
+.inline{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,textarea{width:100%;background:#0b0918;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;direction:ltr;text-align:right;outline:none}
+input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #8b5cf633}
+textarea{min-height:90px;direction:rtl;resize:vertical}
+input.num{width:120px}
+button{font:inherit;color:#fff;background:linear-gradient(180deg,#8b5cf6 0%,#7C4DFF 100%);border:1px solid #9b7bff;border-radius:12px;padding:10px 14px;cursor:pointer;box-shadow:0 4px 0 #4c2e9a;font-weight:800}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 #4c2e9a}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.small{padding:6px 11px;font-size:13px;border-radius:10px;box-shadow:0 3px 0 #4c2e9a}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--text);box-shadow:none}
+button.danger{background:linear-gradient(180deg,#f87171 0%,#EF4444 100%);border-color:#fca5a5;box-shadow:0 4px 0 #991b1b}
+button.ok{background:linear-gradient(180deg,#4ade80 0%,#22C55E 100%);border-color:#86efac;box-shadow:0 4px 0 #15803d}
+.err{color:var(--bad);font-size:14px;min-height:18px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--card);border:2px solid var(--accent);padding:10px 16px;border-radius:14px;transition:transform .25s;max-width:90vw;text-align:center;box-shadow:0 12px 28px rgba(0,0,0,.6);font-weight:700}
+#toast.show{transform:translateX(-50%) translateY(0)}
+#toast.bad{border-color:var(--bad)}
+</style>
+</head>
+<body>
+
+<div id="login" class="hidden">
+  <div class="center card">
+    <div class="sub">صلي على محمد ﷺ</div>
+    <h1>لوحة المطور</h1>
+    <input id="pw" type="password" placeholder="كلمة السر" autocomplete="current-password">
+    <button id="loginBtn" style="width:100%">دخول</button>
+    <div id="loginErr" class="err"></div>
+  </div>
+</div>
+
+<div id="panel" class="hidden">
+  <div class="wrap">
+    <header>
+      <div class="brand"><div class="logo">🛠️</div><h1>لوحة المطور</h1></div>
+      <button id="logoutBtn" class="ghost small">خروج</button>
+    </header>
+
+    <div class="stats">
+      <div class="stat"><span>المتصلين</span><b id="sConnected">0</b></div>
+      <div class="stat"><span>فشل</span><b id="sFailed">0</b></div>
+      <div class="stat"><span>حد التنصيب</span><b id="sLimit">0</b></div>
+      <div class="stat"><span>محظورين</span><b id="sBanned">0</b></div>
+      <div class="stat"><span>الأرقام</span><b id="sUsers">0</b></div>
+    </div>
+
+    <section class="card">
+      <h2>حد التنصيب</h2>
+      <div class="inline" style="margin-bottom:10px">
+        <span class="muted">الحد الحالي:</span><b id="limitVal">0</b>
+      </div>
+      <div class="inline">
+        <input id="limitInput" class="num" type="number" min="1" placeholder="رقم">
+        <button id="setLimitBtn">تعيين</button>
+      </div>
+      <div class="inline" style="margin-top:10px">
+        <button class="ok small" data-delta="1">+1</button>
+        <button class="ok small" data-delta="5">+5</button>
+        <button class="danger small" data-delta="-1">-1</button>
+        <button class="danger small" data-delta="-5">-5</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>الصيانة</h2>
+      <div class="inline" style="justify-content:space-between">
+        <span id="maintState" class="muted"></span>
+        <button id="maintBtn" class="small">تغيير</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="inline" style="justify-content:space-between;margin-bottom:10px">
+        <h2 style="margin:0">المتصلين</h2>
+        <button id="refreshNums" class="ghost small">تحديث</button>
+      </div>
+      <div id="numbers"></div>
+    </section>
+
+    <section class="card">
+      <h2>حظر مستخدم</h2>
+      <div class="inline">
+        <input id="banInput" type="text" inputmode="numeric" placeholder="الرقم بدون + (مثال 249...)" style="flex:1">
+        <button id="banBtn" class="danger">حظر</button>
+        <button id="unbanBtn" class="ok">فك الحظر</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>المطورين المساعدين</h2>
+      <div class="inline">
+        <input id="assistInput" type="text" inputmode="numeric" placeholder="الرقم بدون +" style="flex:1">
+        <button id="addAssistBtn">إضافة</button>
+      </div>
+      <div id="assistants" style="margin-top:10px"></div>
+    </section>
+
+    <section class="card">
+      <h2>إعلان لكل المتصلين</h2>
+      <textarea id="announceInput" placeholder="اكتب الإعلان"></textarea>
+      <div class="inline" style="margin-top:10px">
+        <button id="announceBtn">إرسال</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>سجل العمليات</h2>
+      <div id="audit"></div>
+    </section>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  let maint = false;
+
+  function toast(msg, bad) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.className = 'show' + (bad ? ' bad' : '');
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => { t.className = ''; }, 2600);
+  }
+
+  function el(tag, opts, kids) {
+    const n = document.createElement(tag);
+    opts = opts || {};
+    if (opts.cls) n.className = opts.cls;
+    if (opts.text != null) n.textContent = opts.text;
+    if (opts.onclick) n.onclick = opts.onclick;
+    (kids || []).forEach(k => n.appendChild(k));
+    return n;
+  }
+
+  async function api(path, method, body) {
+    const res = await fetch(path, {
+      method: method || 'GET',
+      credentials: 'same-origin',
+      headers: body ? { 'Content-Type': 'application/json' } : {},
+      body: body ? JSON.stringify(body) : undefined
+    });
+    let data = {};
+    try { data = await res.json(); } catch (e) {}
+    if (!res.ok) {
+      const err = new Error(data.message || data.error || 'حصل خطأ');
+      err.status = res.status;
+      throw err;
+    }
+    return data;
+  }
+
+  // ينفذ العملية ويعرض النتيجة، ويحدّث البيانات بعدها
+  async function run(fn, okMsg) {
+    try {
+      const r = await fn();
+      if (okMsg) toast(typeof okMsg === 'function' ? okMsg(r) : okMsg);
+      await loadAll();
+    } catch (e) {
+      if (e.status === 401) return showLogin();
+      toast(e.message, true);
+    }
+  }
+
+  function showLogin() {
+    $('panel').classList.add('hidden');
+    $('login').classList.remove('hidden');
+    $('pw').value = '';
+    $('pw').focus();
+  }
+
+  function showPanel() {
+    $('login').classList.add('hidden');
+    $('panel').classList.remove('hidden');
+  }
+
+  async function loadStats() {
+    const s = await api('/api/developer/stats');
+    $('sConnected').textContent = s.connected;
+    $('sFailed').textContent = s.failed;
+    $('sLimit').textContent = s.limit;
+    $('sBanned').textContent = s.banned;
+    $('sUsers').textContent = s.users;
+    $('limitVal').textContent = s.limit;
+    maint = !!s.maintenance;
+    $('maintState').textContent = maint ? 'الصيانة شغالة' : 'الصيانة متوقفة';
+    $('maintBtn').textContent = maint ? 'إيقاف الصيانة' : 'تشغيل الصيانة';
+    $('maintBtn').className = maint ? 'danger small' : 'ok small';
+  }
+
+  async function loadNumbers() {
+    const rows = await api('/api/developer/numbers');
+    const box = $('numbers');
+    box.replaceChildren();
+    if (!rows.length) {
+      box.appendChild(el('div', { cls: 'muted', text: 'ما فيه أرقام' }));
+      return;
+    }
+    rows.forEach(r => {
+      const action = r.banned
+        ? el('button', { cls: 'ok small', text: 'فك الحظر', onclick: () => unban(r.number) })
+        : el('button', { cls: 'danger small', text: 'حظر', onclick: () => ban(r.number) });
+      box.appendChild(el('div', { cls: 'row' }, [
+        el('span', { cls: 'grow', text: r.number }),
+        el('span', { cls: 'muted', text: r.status + (r.banned ? ' • محظور' : '') }),
+        action
+      ]));
+    });
+  }
+
+  async function loadAssistants() {
+    const rows = await api('/api/developer/assistants');
+    const box = $('assistants');
+    box.replaceChildren();
+    if (!rows.length) {
+      box.appendChild(el('div', { cls: 'muted', text: 'ما فيه مطورين مساعدين' }));
+      return;
+    }
+    rows.forEach(num => {
+      box.appendChild(el('div', { cls: 'row' }, [
+        el('span', { cls: 'grow', text: num }),
+        el('button', { cls: 'danger small', text: 'حذف', onclick: () => removeAssistant(num) })
+      ]));
+    });
+  }
+
+  async function loadAudit() {
+    const rows = await api('/api/developer/audit');
+    const box = $('audit');
+    box.replaceChildren();
+    if (!rows.length) {
+      box.appendChild(el('div', { cls: 'muted', text: 'ما فيه عمليات' }));
+      return;
+    }
+    rows.slice(0, 50).forEach(r => {
+      const when = new Date(r.at).toLocaleString('ar-SD');
+      box.appendChild(el('div', { cls: 'row' }, [
+        el('span', { cls: 'grow', text: r.action + (r.detail ? ' — ' + r.detail : '') }),
+        el('span', { cls: 'muted', text: when })
+      ]));
+    });
+  }
+
+  async function loadAll() {
+    await Promise.all([loadStats(), loadNumbers(), loadAssistants(), loadAudit()]);
+  }
+
+  function cleanNumber(v) {
+    return String(v || '').replace(/\D/g, '');
+  }
+
+  function ban(num) {
+    if (!confirm('تحظر الرقم ' + num + '؟')) return;
+    run(() => api('/api/developer/ban', 'POST', { phone: num }), 'تم حظر الرقم');
+  }
+
+  function unban(num) {
+    run(() => api('/api/developer/unban', 'POST', { phone: num }), 'تم فك الحظر');
+  }
+
+  function removeAssistant(num) {
+    if (!confirm('تحذف المطور المساعد ' + num + '؟')) return;
+    run(() => api('/api/developer/assistants/remove', 'POST', { phone: num }), 'تم الحذف');
+  }
+
+  // ----- الأحداث -----
+
+  $('loginBtn').onclick = async () => {
+    $('loginErr').textContent = '';
+    try {
+      await api('/api/developer/login', 'POST', { password: $('pw').value });
+      $('pw').value = '';
+      showPanel();
+      await loadAll();
+    } catch (e) {
+      $('loginErr').textContent = e.message;
+    }
+  };
+
+  $('pw').addEventListener('keydown', e => { if (e.key === 'Enter') $('loginBtn').click(); });
+
+  $('logoutBtn').onclick = async () => {
+    try { await api('/api/developer/logout', 'POST'); } catch (e) {}
+    showLogin();
+  };
+
+  $('setLimitBtn').onclick = () => {
+    const n = Number($('limitInput').value);
+    if (!Number.isInteger(n) || n < 1) return toast('اكتب رقم صحيح أكبر من صفر', true);
+    run(() => api('/api/developer/limit', 'POST', { limit: n }), 'تم تعيين الحد');
+  };
+
+  document.querySelectorAll('[data-delta]').forEach(btn => {
+    btn.onclick = () => {
+      const delta = Number(btn.dataset.delta);
+      run(() => api('/api/developer/adjust', 'POST', { delta }), 'تم تعديل الحد');
+    };
+  });
+
+  $('maintBtn').onclick = () => {
+    run(() => api('/api/developer/maintenance', 'POST', { on: !maint }),
+      r => r.maintenance ? 'الصيانة شغالة' : 'الصيانة متوقفة');
+  };
+
+  $('refreshNums').onclick = () => run(() => loadNumbers(), 'تم التحديث');
+
+  $('banBtn').onclick = () => {
+    const num = cleanNumber($('banInput').value);
+    if (!num) return toast('اكتب الرقم', true);
+    ban(num);
+  };
+
+  $('unbanBtn').onclick = () => {
+    const num = cleanNumber($('banInput').value);
+    if (!num) return toast('اكتب الرقم', true);
+    unban(num);
+  };
+
+  $('addAssistBtn').onclick = () => {
+    const num = cleanNumber($('assistInput').value);
+    if (!num) return toast('اكتب الرقم', true);
+    run(() => api('/api/developer/assistants', 'POST', { phone: num }), 'تمت الإضافة');
+    $('assistInput').value = '';
+  };
+
+  $('announceBtn').onclick = () => {
+    const text = $('announceInput').value.trim();
+    if (!text) return toast('اكتب الإعلان', true);
+    run(() => api('/api/developer/announce', 'POST', { announcement: text }),
+      r => 'تم الإرسال لـ ' + r.sent + ' رقم');
+    $('announceInput').value = '';
+  };
+
+  // ----- البداية -----
+  (async function init() {
+    try {
+      await loadStats();
+      showPanel();
+      await loadAll();
+    } catch (e) {
+      showLogin();
+    }
+  })();
+})();
+</script>
+</body>
+</html>
