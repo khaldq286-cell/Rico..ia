@@ -42,9 +42,9 @@ const get = async (endpoint, number = null, timeout = 15000) => {
   }
 };
 
-const savedCode = n => sessionStorage.getItem(`reze_${n}`) ?? "";
-const saveCode = (n, c) => sessionStorage.setItem(`reze_${n}`, c);
-const clearCode = n => sessionStorage.removeItem(`reze_${n}`);
+const savedCode = n => sessionStorage.getItem(`rico_${n}`) ?? "";
+const saveCode = (n, c) => sessionStorage.setItem(`rico_${n}`, c);
+const clearCode = n => sessionStorage.removeItem(`rico_${n}`);
 
 async function refreshCount() {
   try {
