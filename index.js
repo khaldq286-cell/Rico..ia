@@ -66,10 +66,10 @@ config.info = {
     jid: "120363434164611833@newsletter",
   },
   images: [
-    "https://raw.githubusercontent.com/MohamedVex/Lora-Upload1/main/uploads/1791910619812.jpg",
-    "https://raw.githubusercontent.com/MohamedVex/Lora-Upload1/main/uploads/1791910652175.jpg",
-    "https://raw.githubusercontent.com/MohamedVex/Lora-Upload1/main/uploads/1791910673893.jpg",
-    "https://raw.githubusercontent.com/MohamedVex/Lora-Upload1/main/uploads/1791910702904.jpg",
+    "https://files.catbox.moe/g2ghts.jpg",
+    "https://files.catbox.moe/lfqpyx.jpg",
+    "https://files.catbox.moe/d5emi1.jpg",
+    "https://files.catbox.moe/g2ghts.jpg",
   ],
 };
 
