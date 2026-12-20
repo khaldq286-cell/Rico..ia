@@ -7,7 +7,7 @@ let handler = async (m, { conn, text, command, usedPrefix }) => {
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
       `⦑ ➊ ⦒ ⦂ تأكد إن البوتات الفرعية متصلة\n\n` +
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+      `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`
     );
 
   if (!m.quoted)
@@ -16,7 +16,7 @@ let handler = async (m, { conn, text, command, usedPrefix }) => {
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
       `⦑ ➊ ⦒ ⦂ .${command} ↜ ⟦ رد على أي رسالة ⟧\n\n` +
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+      `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`
     );
 
   const subs_ = await sub.list();
@@ -26,7 +26,7 @@ let handler = async (m, { conn, text, command, usedPrefix }) => {
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
       `⦑ ➊ ⦒ ⦂ ضيف بوت فرعي الأول\n\n` +
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+      `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`
     );
 
   const statusMsg = await m.reply(`⏳ جاري الإرسال من ${subs_.length} بوت...`);
@@ -89,7 +89,7 @@ let handler = async (m, { conn, text, command, usedPrefix }) => {
       ? `✅ ${r.phone} — ${r.sent} مرسلة / ${r.failed} فشلت\n`
       : `❌ ${r.phone} — ${r.error}\n`;
   report += `\n── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n`;
-  report += `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`;
+  report += `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`;
 
   try {
     await conn.sendMessage(m.chat, { text: report, edit: statusMsg.key });
