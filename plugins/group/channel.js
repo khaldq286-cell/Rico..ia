@@ -61,7 +61,7 @@ const handler = async (m, { conn, text, command }) => {
         ],
         newsletter: {
           name: "Channel",
-          jid: "120363434164611833@newsletter",
+          jid: "120363431565816695@newsletter",
         },
       },
       { quoted: m }
