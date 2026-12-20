@@ -3,7 +3,7 @@ import path from 'path'
 import fs from 'fs'
 import os from 'os'
 
-const CACHE = path.join(os.tmpdir(), 'reze_xo_font_v1.json')
+const CACHE = path.join(os.tmpdir(), 'rico_xo_font_v1.json')
 const FONT_CHARS =
   Array.from({ length: 0x5f }, (_, i) => String.fromCharCode(0x20 + i)).join('') +
   Array.from({ length: 0x100 }, (_, i) => String.fromCharCode(0x600 + i)).join('') +
@@ -198,7 +198,7 @@ footer{margin-top:2px;text-align:center;font-size:12px;font-weight:900;color:#A7
 </div>
 <button type="button" id="nextBtn" class="next-btn">جولة جديدة</button>
 </section>
-<footer>by : VII7</footer>
+<footer>by : RICO</footer>
 </div>
 <div id="resModal" class="modal">
 <div class="m-card" id="resCard">
