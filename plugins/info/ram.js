@@ -7,7 +7,7 @@ const handler = async (m, { conn, cli }) => {
     `⦑ 📥 ⦒ ⦂ الـمسـتـخـدم ↜ ⟦ ${(process.memoryUsage().rss / 1024 / 1024).toFixed(1)}MB ⟧\n` +
     `⦑ 📤 ⦒ ⦂ الـمتـبـقـي ↜ ⟦ ${(os.freemem() / 1024 / 1024).toFixed(1)}MB ⟧\n\n` +
     `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-    `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`;
+    `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`;
 
   await conn.sendMessage(
     m.chat,
