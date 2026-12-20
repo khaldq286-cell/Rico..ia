@@ -2,7 +2,7 @@
 
 # 𝐑𝐈𝐂𝐎 • 𝐁𝐎𝐓🪻
 
-<img https://files.catbox.moe/kzrc73.jpg" alt="Reco Bot" width="400"/>
+<img <img src="https://files.catbox.moe/kzrc73.jpg" alt="Reco Bot" width="400"/>" alt="Reco Bot" width="400"/>
 
 **A fast, feature-rich WhatsApp bot powered by the MeowSab framework.**
 
