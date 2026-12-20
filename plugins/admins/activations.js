@@ -11,7 +11,7 @@ const handler = async (m, { conn, command, args }) => {
               `*『 🪻 اختار التفعيل اللي عايزه من الزرار 』*\n\n` +
               `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
               `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`,
-        footer: "𝐑𝐈𝐂𝐎 • 𝐁𝐎𝐓",
+        footer: "𝐫𝐢𝐜𝐨 ⇆ 𝐛𝐲 : 𝐑𝐈𝐂𝐎",
         buttons: [
           {
             name: "single_select",
@@ -49,8 +49,8 @@ const handler = async (m, { conn, command, args }) => {
           }
         ],
         newsletter: {
-          name: '𝐑𝐈𝐂𝐎 • 𝐁𝐎𝐓',
-          jid: '120363225356834044@newsletter'
+          name: '𝐑𝐈𝐂𝐎 ~ 𝐂𝐡𝐚𝐧𝐧𝐞𝐥 🕷️',
+          jid: '120363434164611833@newsletter'
         }
       }, { quoted: m });
       return;
@@ -75,7 +75,7 @@ const handler = async (m, { conn, command, args }) => {
       `⦑ ➊ ⦒ ⦂ ${names[type]}\n` +
       `⦑ ➋ ⦒ ⦂ الـحـالـة ↜ ⟦ ${global.db.groups[m.chat][type] ? "مـفـعـل ✅" : "مـعـطـل ❌"} ⟧\n\n` +
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷ `
+      `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`
     );
   }
 
@@ -100,7 +100,7 @@ const handler = async (m, { conn, command, args }) => {
             `⦑ ➊ ⦒ ⦂ الـمـسـتـخـدم ↜ ⟦ @${mentioned.split('@')[0]} ⟧\n` +
             `⦑ ➋ ⦒ ⦂ الـحـالـة ↜ ⟦ مـحـظـور 🚫 ⟧\n\n` +
             `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-            `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`, 
+            `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`, 
       mentions: [mentioned] 
     }, { quoted: m });
     return;
@@ -113,7 +113,7 @@ const handler = async (m, { conn, command, args }) => {
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
       `⦑ ➊ ⦒ ⦂ .فـك_بـان @شـخـص\n\n` +
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎╷`
+      `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`
     );
 
     if (global.db.users?.[mentioned]) {
@@ -127,7 +127,7 @@ const handler = async (m, { conn, command, args }) => {
             `⦑ ➊ ⦒ ⦂ الـمـسـتـخـدم ↜ ⟦ @${mentioned.split('@')[0]} ⟧\n` +
             `⦑ ➋ ⦒ ⦂ الـحـالـة ↜ ⟦ مـفـعـول ✅ ⟧\n\n` +
             `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-            `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎╷`, 
+            `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`, 
       mentions: [mentioned] 
     }, { quoted: m });
     return;
