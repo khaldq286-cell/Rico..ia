@@ -56,14 +56,14 @@ config.info = {
     isForwarded: true,
     forwardingScore: 1,
     forwardedNewsletterMessageInfo: {
-      newsletterJid: "120363225356834044@newsletter",
+      newsletterJid: "120363434164611833@newsletter",
       newsletterName: "🇸🇩 𝐑𝐈𝐂𝐎 ☬ 𝐁𝐄𝐊𝐎 ☬ 𝐒𝐇𝐀𝐃𝐎𝐖 𝐁𝐎𝐓 🇸🇩",
       serverMessageId: 0,
     },
   },
   newsletter: {
     name: "🇸🇩 𝐑𝐈𝐂𝐎 ☬ 𝐁𝐄𝐊𝐎 ☬ 𝐒𝐇𝐀𝐃𝐎𝐖 𝐁𝐎𝐓 🇸🇩",
-    jid: "120363225356834044@newsletter",
+    jid: "120363434164611833@newsletter",
   },
   images: [
     "https://raw.githubusercontent.com/MohamedVex/Lora-Upload1/main/uploads/1791910619812.jpg",
