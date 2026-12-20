@@ -9,7 +9,7 @@ const handler = async (m, { conn, text, command, cli }) => {
       `⦑ ➊ ⦒ ⦂ .${command} ↜ ⟦ ابـحـث واصـنـع حـزمـة مـلـصـقـات ⟧\n` +
       `⦑ ➋ ⦒ ⦂ مثال ↜ ⟦ .${command} Anime ⟧\n\n` +
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+      `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`
     );
   }
 
@@ -27,7 +27,7 @@ const handler = async (m, { conn, text, command, cli }) => {
         `⦑ ➊ ⦒ ⦂ البحث ↜ ⟦ ${query} ⟧\n` +
         `⦑ ➋ ⦒ ⦂ جرّب كلمة تانية\n\n` +
         `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-        `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+        `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`
       );
     }
 
@@ -38,7 +38,7 @@ const handler = async (m, { conn, text, command, cli }) => {
     await conn.StickerPack(m.chat, {
       file: urls,
       pack: query,
-      author: "VII7",
+      author: "RICO",
       contextInfo: cli?.config?.info?.channel
     }, m);
 
@@ -50,7 +50,7 @@ const handler = async (m, { conn, text, command, cli }) => {
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
       `⦑ ➊ ⦒ ⦂ ${error.message}\n\n` +
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+      `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`
     );
   }
 };
