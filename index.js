@@ -32,13 +32,8 @@ const client = new Client({
 
   // owners
   owners: [
+    { jid: "249101645623@s.whatsapp.net" },
     { jid: "249926041710@s.whatsapp.net" },
-    { jid: "966575252858@s.whatsapp.net", lid: "269144427626750@lid" },
-    { jid: "966567158348@s.whatsapp.net", lid: "230919638098013@lid" },
-    { jid: "201066826750@s.whatsapp.net", lid: "247579682029763@lid" },
-    { lid: "1838246064203@lid" },
-    { jid: "201027439894@s.whatsapp.net", lid: "140656605450455@lid" },
-    { username: "T7_14" },  
   ],
 
   // control settings
