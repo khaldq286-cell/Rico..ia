@@ -40,14 +40,14 @@ export default {
                        `⦑ ➋ ⦒ ⦂ الـجـروب ↜ ⟦ ${groupName} ⟧\n` +
                        `⦑ ➌ ⦒ ⦂ الاعـضـاء ↜ ⟦ ${groupMembers} ⟧\n\n` +
                        `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-                       `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`;
+                       `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`;
 
           await conn.linkPreview(id, {
             text,
             url: "https://raw.githubusercontent.com/MohamedVex/Lora-Upload1/main/uploads/1794253862863.jpg",
             height: 438,
             width: 734,
-            title: "𝐑 𝐄 𝐙 𝐄 — 𝐕𝐈𝐈7 🪻 | 𝐖𝐞𝐥𝐜𝐨𝐦𝐞",
+            title: "𝐑 𝐈 𝐂 𝐎 — 𝐁𝐎𝐓 🪻 | 𝐖𝐞𝐥𝐜𝐨𝐦𝐞",
             description: `اهـلا بـك فـي ${groupName} 🪻`,
             mentions: [jid],
             contextInfo: contextInfo
@@ -61,14 +61,14 @@ export default {
                        `⦑ ➋ ⦒ ⦂ الـجـروب ↜ ⟦ ${groupName} ⟧\n` +
                        `⦑ ➌ ⦒ ⦂ الاعـضـاء ↜ ⟦ ${groupMembers} ⟧\n\n` +
                        `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-                       `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`;
+                       `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`;
 
           await conn.linkPreview(id, {
             text,
             url: "https://raw.githubusercontent.com/MohamedVex/Lora-Upload1/main/uploads/1794253862863.jpg",
             height: 438,
             width: 734,
-            title: "𝐑 𝐄 𝐙 𝐄 — 𝐕𝐈𝐈7 🪻 | 𝐆𝐨𝐨𝐝𝐛𝐲𝐞",
+            title: "𝐑 𝐈 𝐂 𝐎 — 𝐁𝐎𝐓 🪻 | 𝐆𝐨𝐨𝐝𝐛𝐲𝐞",
             description: `وداعـاً لـك مـن ${groupName} 🪻`,
             mentions: [jid],
             contextInfo: contextInfo
