@@ -9,7 +9,7 @@ const handler = async (m, { conn, text, command, cli }) => {
       `⦑ ➊ ⦒ ⦂ .${command} ↜ ⟦ ابـحـث عـن أي صـورة ⟧\n` +
       `⦑ ➋ ⦒ ⦂ مثال ↜ ⟦ .${command} ريزي ⟧\n\n` +
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+      `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`
     );
   }
 
@@ -40,8 +40,8 @@ const handler = async (m, { conn, text, command, cli }) => {
             name: "cta_url",
             params: {
               display_text: "القناة",
-              url: "https://whatsapp.com/channel/0029VaQim2bAu3aPsRVaDq3v",
-              merchant_url: "https://whatsapp.com/channel/0029VaQim2bAu3aPsRVaDq3v"
+              url: "https://whatsapp.com/channel/0029VbEATWdHgZWfwMtoip0V",
+              merchant_url: "https://whatsapp.com/channel/0029VbEATWdHgZWfwMtoip0V"
             }
           }
         ]
@@ -50,7 +50,7 @@ const handler = async (m, { conn, text, command, cli }) => {
 
     await conn.buttonCarousel(m.chat, {
       text: `*⪩ 📌 بـحـث صـور ↯ •*\n── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n⦑ 🔍 ⦒ ⦂ نـتـائـج بـحـث ↜ ⟦ ${query} ⟧`,
-      footer: "reze ⇆ 𝐛𝐲 : 𝐕𝐈𝐈𝟕",
+      footer: "𝐫𝐢𝐜𝐨 ⇆ 𝐛𝐲 : 𝐑𝐈𝐂𝐎",
       cards: cards,
       contextInfo: cli?.config?.info?.channel
     }, { quoted: m });
