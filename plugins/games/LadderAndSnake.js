@@ -8,7 +8,7 @@ import path from 'path'
 const run = promisify(execFile)
 
 const RAW = 'https://raw.githubusercontent.com/MohamedVex/Lora-Upload1/main/uploads/'
-const CACHE = path.join(os.tmpdir(), 'reze_snakes_ladders_v2.json')
+const CACHE = path.join(os.tmpdir(), 'rico_snakes_ladders_v2.json')
 
 const FONT_CHARS =
   Array.from({ length: 0x5f }, (_, i) => String.fromCharCode(0x20 + i)).join('') +
@@ -84,7 +84,7 @@ const buildHtml = async () => {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Reze Bot - السلم والثعبان 2D</title>
+<title>RICO Bot - السلم والثعبان 2D</title>
 <style>
   :root {
     --darkness: 0.68;
@@ -105,14 +105,14 @@ const buildHtml = async () => {
   }
 
   @font-face {
-    font-family: "RezeCairo";
+    font-family: "RICOCairo";
     src: url("${FONT}") format("woff2");
     font-weight: 400 900;
     font-style: normal;
   }
 
   body, button {
-    font-family: "RezeCairo", "Segoe UI", Tahoma, Arial, sans-serif;
+    font-family: "RICOCairo", "Segoe UI", Tahoma, Arial, sans-serif;
     color: var(--text);
   }
 
@@ -696,10 +696,10 @@ const buildHtml = async () => {
   <main class="game-shell">
     <header class="top-bar">
       <div class="brand-wrap">
-        <img class="hero-mini" src="${HERO}" alt="Reze Bot">
+        <img class="hero-mini" src="${HERO}" alt="RICO Bot">
         <div class="brand-title">
           <h1>السلم والثعبان 2D</h1>
-          <p>Reze Bot • سباق المربع 100</p>
+          <p>RICO Bot • سباق المربع 100</p>
         </div>
       </div>
 
@@ -796,7 +796,7 @@ const buildHtml = async () => {
     </section>
   </main>
 
-  <footer class="site-footer"><strong>by : VII7</strong></footer>
+  <footer class="site-footer"><strong>by : RICO</strong></footer>
 
   <div id="victoryModal" class="modal-backdrop">
     <div class="modal-card">
@@ -1327,13 +1327,13 @@ const handler = async (m, { conn }) => {
           __typename: 'GenAISingleLayoutViewModel',
           primitive: {
             __typename: 'GenAIBotProgressStatusPrimitive',
-            title: 'Reze Bot - السلم والثعبان 2D',
+            title: 'RICO Bot - السلم والثعبان 2D',
             is_in_progress: true
           }
         }
       }],
       embedded_screens: [{
-        title: 'Reze Bot - السلم والثعبان 2D',
+        title: 'RICO Bot - السلم والثعبان 2D',
         content: [{
           __typename: 'FOAIDNixelButtonSheets',
           tabs: [{
@@ -1390,7 +1390,7 @@ const handler = async (m, { conn }) => {
       { messageId: conn.generateMessageTag() }
     )
   } catch (e) {
-    console.error('[Snakes & Ladders reze]', e?.stack || e)
+    console.error('[Snakes & Ladders rico]', e?.stack || e)
     await m.reply('حصل خطأ اثناء تشغيل لعبة السلم والثعبان')
   }
 }
