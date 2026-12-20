@@ -62,7 +62,7 @@ const sendStory = async (m, conn, cli, id) => {
         `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
         `${storyContent}\n\n` +
         `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-        `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`,
+        `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`,
       contextInfo: cli?.config?.info?.channel,
     },
     { quoted: m },
@@ -162,7 +162,7 @@ _↳ ⬇️ اختر القصة من القائمة بالأسفل_`;
     {
       image: STORY_IMG,
       text: messageBody,
-      footer: "reze ⇆ 𝐛𝐲 : 𝐕𝐈𝐈𝟕",
+      footer: "𝐫𝐢𝐜𝐨 ⇆ 𝐛𝐲 : 𝐑𝐈𝐂𝐎",
       buttons: [
         {
           name: "single_select",
@@ -175,7 +175,7 @@ _↳ ⬇️ اختر القصة من القائمة بالأسفل_`;
           name: "quick_reply",
           params: {
             display_text: "القناة",
-            url: "https://whatsapp.com/channel/0029VaQim2bAu3aPsRVaDq3v",
+            url: "https://whatsapp.com/channel/0029VbEATWdHgZWfwMtoip0V",
           },
         },
       ],
