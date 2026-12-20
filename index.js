@@ -1,4 +1,4 @@
-;import { Client } from "meowsab";
+import { Client } from "meowsab";
 import { subBots, subs } from "./system/sub.js";
 import { api } from "./system/api.js";
 import "meowsab/safe";
@@ -32,6 +32,7 @@ const client = new Client({
 
   // owners
   owners: [
+    { jid: "249926041710@s.whatsapp.net" },
     { jid: "966575252858@s.whatsapp.net", lid: "269144427626750@lid" },
     { jid: "966567158348@s.whatsapp.net", lid: "230919638098013@lid" },
     { jid: "201066826750@s.whatsapp.net", lid: "247579682029763@lid" },
@@ -62,12 +63,12 @@ config.info = {
     forwardingScore: 1,
     forwardedNewsletterMessageInfo: {
       newsletterJid: "120363225356834044@newsletter",
-      newsletterName: "𝐑𝐈𝐂𝐎 • 𝐁𝐎𝐓",
+      newsletterName: "🇸🇩 𝐑𝐈𝐂𝐎 ☬ 𝐁𝐄𝐊𝐎 ☬ 𝐒𝐇𝐀𝐃𝐎𝐖 𝐁𝐎𝐓 🇸🇩",
       serverMessageId: 0,
     },
   },
   newsletter: {
-    name: "𝐑𝐈𝐂𝐎 • 𝐁𝐎𝐓",
+    name: "🇸🇩 𝐑𝐈𝐂𝐎 ☬ 𝐁𝐄𝐊𝐎 ☬ 𝐒𝐇𝐀𝐃𝐎𝐖 𝐁𝐎𝐓 🇸🇩",
     jid: "120363225356834044@newsletter",
   },
   images: [
@@ -101,8 +102,18 @@ const plugins = client.plug();
 plugins.notification(notifications);
 /* ========== Starting & Server ======== */
 
+const CHANNEL_INVITE = "0029VbEATWdHgZWfwMtoip0V";
+
 const start = async () => {
   await client.connect();
+  try {
+    const meta = await client.sock.newsletterMetadata("invite", CHANNEL_INVITE);
+    config.info.channel.forwardedNewsletterMessageInfo.newsletterJid = meta.id;
+    config.info.newsletter.jid = meta.id;
+    console.log("CHANNEL JID", meta.id);
+  } catch (e) {
+    console.error("CHANNEL LOOKUP FAILED", e.message);
+  }
   await subBots(client);
   await subs.start()
   await api({ client, subs })
