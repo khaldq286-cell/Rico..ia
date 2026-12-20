@@ -1,7 +1,7 @@
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 
-const MENU_IMG = "https://raw.githubusercontent.com/MohamedVex/Lora-Upload1/main/uploads/1794253862863.jpg";
+const MENU_IMG = "https://files.catbox.moe/kzrc73.jpg";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const handler = async (m, { conn, text, command, cli }) => {
@@ -93,7 +93,7 @@ const handler = async (m, { conn, text, command, cli }) => {
       ],
       newsletter: {
         name: "𝐑𝐈𝐂𝐎 ~ 𝐂𝐡𝐚𝐧𝐧𝐞𝐥 🪻",
-        jid: "120363225356834044@newsletter",
+        jid: "120363434164611833@newsletter",
       },
     },
     { quoted: status }
