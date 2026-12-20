@@ -1,8 +1,7 @@
-
 {
-  "name": "Reze Bot",
+  "name": "rico-bot",
   "version": "1.0.1",
-  "description": "Reze Bot — A fast and powerful WhatsApp bot packed with downloaders, AI tools, media editing, and a flexible plugin system. Built for performance and easy customization.",
+  "description": "RICO Bot — A fast and powerful WhatsApp bot packed with downloaders, AI tools, media editing, and a flexible plugin system. Built for performance and easy customization.",
   "license": "ISC",
   "author": "",
   "type": "module",
