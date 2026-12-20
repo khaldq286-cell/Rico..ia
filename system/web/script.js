@@ -4,6 +4,7 @@ const $ = id => document.getElementById(id);
 const input = $("num");
 const btn = $("submitBtn");
 const codeEl = $("codeBox");
+const copyBtn = $("copyBtn");
 const msgEl = $("statusMsg");
 const countEl = $("botsCount");
 
@@ -25,6 +26,7 @@ const msg = (text, type) => {
 const code = text => {
   codeEl.textContent = text ?? "";
   codeEl.style.display = text ? "block" : "none";
+  copyBtn.style.display = text ? "block" : "none";
 };
 
 const get = async (endpoint, number = null, timeout = 15000) => {
@@ -164,6 +166,7 @@ input.addEventListener("keydown", e => {
   if (e.key === "Enter") submit();
 });
 codeEl.addEventListener("click", copy);
+copyBtn.addEventListener("click", copy);
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") refreshCount();
 });
