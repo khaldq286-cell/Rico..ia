@@ -1,167 +1,205 @@
-@import url('https://fonts.googleapis.com/css2?family=Shantell+Sans:ital,wght@0,300..800;1,300..800&family=Tajawal:wght@400;500;700&display=swap');
+const API = `${location.origin}/api/sub`;
 
-* {
-  font-family: "Shantell Sans", "Tajawal", sans-serif;
-  color: #F4F0FA;
-  box-sizing: border-box;
+const $ = id => document.getElementById(id);
+const input = $("num");
+const btn = $("submitBtn");
+const codeEl = $("codeBox");
+const copyBtn = $("copyBtn");
+const msgEl = $("statusMsg");
+const countEl = $("botsCount");
+const disconnectBtn = $("disconnectBtn");
+
+let watchToken = 0;
+let watchTimer = null;
+
+const url = (endpoint, number) => {
+  const q = new URLSearchParams({ t: Date.now() });
+  if (number) q.set("number", number);
+  return `${API}/${endpoint}?${q}`;
+};
+
+const msg = (text, type) => {
+  msgEl.textContent = text;
+  msgEl.className = `status-msg ${type}`;
+  msgEl.style.display = "block";
+};
+
+const code = text => {
+  codeEl.textContent = text ?? "";
+  codeEl.style.display = text ? "block" : "none";
+  copyBtn.style.display = text ? "block" : "none";
+  disconnectBtn.style.display = text ? "block" : "none";
+};
+
+const get = async (endpoint, number = null, timeout = 15000) => {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeout);
+  try {
+    const res = await fetch(url(endpoint, number), {
+      cache: "no-store",
+      signal: ctrl.signal,
+    });
+    const text = await res.text();
+    return { ok: res.ok, data: text ? JSON.parse(text) : null };
+  } finally {
+    clearTimeout(timer);
+  }
+};
+
+const savedCode = n => sessionStorage.getItem(`rico_${n}`) ?? "";
+const saveCode = (n, c) => sessionStorage.setItem(`rico_${n}`, c);
+const clearCode = n => sessionStorage.removeItem(`rico_${n}`);
+
+async function refreshCount() {
+  if (!countEl) return;
+  try {
+    const { data } = await get("count", null, 8000);
+    countEl.textContent = data?.count ?? "-";
+  } catch {
+    countEl.textContent = "-";
+  }
 }
 
-body {
-  background-color: #0B0812;
-  background-image: url(https://files.catbox.moe/ua4kzd.jpg);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  min-height: 100vh;
-  min-height: 100dvh;
-  margin: 0;
+function stopWatch() {
+  watchToken++;
+  clearTimeout(watchTimer);
+  watchTimer = null;
 }
 
-header {
-  width: 90%;
-  height: 58px;
-  margin-top: 12px;
-  background: rgba(11, 8, 18, 0.55);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: solid 1px #4A346E;
-  border-radius: 10px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 12px;
+function startWatch(number) {
+  stopWatch();
+  const token = watchToken;
+
+  const step = async () => {
+    if (token !== watchToken) return;
+
+    try {
+      const { data } = await get("status", number, 8000);
+      if (data?.connected) {
+        stopWatch();
+        clearCode(number);
+        code("");
+        msg("تم الربط بنجاح", "ok");
+        refreshCount();
+        return;
+      }
+    } catch {}
+
+    if (token === watchToken) {
+      watchTimer = setTimeout(step, 2500);
+    }
+  };
+
+  watchTimer = setTimeout(step, 2500);
 }
 
-header h1 {
-  font-size: 22px;
-  margin: 0;
+async function submit() {
+  const number = input.value.replace(/\D/g, "");
+
+  if (number.length < 8) {
+    msg("اكتب رقم صحيح بكود الدولة", "error");
+    return;
+  }
+
+  stopWatch();
+  btn.disabled = true;
+  btn.textContent = "جاري الفحص...";
+
+  try {
+    const { data: status } = await get("status", number);
+    if (status?.connected) {
+      clearCode(number);
+      code("");
+      msg("الرقم مربوط بالفعل", "error");
+      return;
+    }
+
+    btn.textContent = "جاري طلب الكود...";
+    const { data } = await get("add", number, 25000);
+
+    if (data?.success && data.code) {
+      saveCode(number, data.code);
+      code(data.code);
+      msg("اضغط على الكود لنسخه - بانتظار الربط...", "ok");
+      startWatch(number);
+      return;
+    }
+
+    const old = data?.code ?? savedCode(number);
+    code(old);
+    msg(
+      old ? "ده الكود الحالي" : "جلسة الرقم مفتوحة، انتظر قليلًا",
+      old ? "ok" : "warn"
+    );
+    startWatch(number);
+  } catch {
+    const old = savedCode(number);
+    code(old);
+    msg(
+      old ? "ده الكود الحالي" : "فشل الاتصال، أعد المحاولة",
+      old ? "warn" : "error"
+    );
+    if (old) startWatch(number);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "طلب الكود";
+  }
 }
 
-header img {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: solid 2px #4A346E;
+async function disconnect() {
+  const number = input.value.replace(/\D/g, "");
+  if (number.length < 8) {
+    msg("اكتب الرقم أول", "error");
+    return;
+  }
+  if (!confirm("تبي تقطع الاتصال للرقم ده؟")) return;
+
+  try {
+    const res = await fetch(`${API}/disconnect?number=${number}&t=${Date.now()}`, {
+      method: "POST",
+      cache: "no-store",
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok || !data?.success) throw new Error();
+
+    stopWatch();
+    clearCode(number);
+    code("");
+    msg("تم قطع الاتصال", "ok");
+    refreshCount();
+  } catch {
+    msg("فشل قطع الاتصال، أعد المحاولة", "error");
+  }
 }
 
-.box-sub {
-  margin-top: min(31dvh, 225px);
-  width: 85%;
-  max-width: 350px;
-  padding: 22px 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 13px;
-  background: rgba(11, 8, 18, 0.62);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: solid 1px #4A346E;
-  border-radius: 15px;
+async function copy() {
+  const text = codeEl.textContent;
+  if (!text) return;
+
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+  }
+
+  msg("تم نسخ الكود - بانتظار الربط...", "ok");
 }
 
-.box-sub h1 {
-  font-family: "Tajawal", sans-serif;
-  font-weight: 700;
-  font-size: 24px;
-  margin: 0;
-}
+btn.addEventListener("click", submit);
+input.addEventListener("keydown", e => {
+  if (e.key === "Enter") submit();
+});
+codeEl.addEventListener("click", copy);
+copyBtn.addEventListener("click", copy);
+disconnectBtn.addEventListener("click", disconnect);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") refreshCount();
+});
 
-.box-sub input {
-  width: 100%;
-  height: 45px;
-  background: rgba(11, 8, 18, 0.65);
-  border: solid 1px #4A346E;
-  border-radius: 8px;
-  outline: none;
-  padding: 0 12px;
-  font-size: 16px;
-  text-align: center;
-}
-
-.box-sub input:focus {
-  border-color: #38E577;
-}
-
-.box-sub button {
-  width: 100%;
-  height: 45px;
-  background: #4A346E;
-  border: solid 1px #7B5AB0;
-  border-radius: 8px;
-  font-family: "Tajawal", sans-serif;
-  font-weight: 700;
-  font-size: 16px;
-  color: #F4F0FA;
-  cursor: pointer;
-}
-
-.box-sub button:active {
-  background: #3B285A;
-}
-
-.box-sub button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.code-box {
-  display: none;
-  width: 100%;
-  padding: 12px;
-  background: rgba(11, 8, 18, 0.8);
-  border: solid 1px #38E577;
-  border-radius: 8px;
-  color: #38E577;
-  font-family: "Shantell Sans", sans-serif;
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  text-align: center;
-  cursor: pointer;
-}
-
-.status-msg {
-  display: none;
-  margin: 0;
-  font-family: "Tajawal", sans-serif;
-  font-weight: 500;
-  font-size: 14px;
-  text-align: center;
-}
-
-.status-msg.error {
-  color: #FF4D6D;
-}
-
-.status-msg.ok {
-  color: #38E577;
-}
-
-.status-msg.warn {
-  color: #F5B759;
-}
-
-.box-sub p {
-  margin: 0;
-  font-family: "Tajawal", sans-serif;
-  font-weight: 500;
-  font-size: 15px;
-  color: #B8ACC9;
-}
-
-footer {
-  margin-top: auto;
-  padding: 12px 0;
-}
-
-footer p {
-  margin: 0;
-  font-size: 13px;
-  color: #B8ACC9;
-}
+refreshCount();
+setInterval(refreshCount, 3000);
