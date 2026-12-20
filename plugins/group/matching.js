@@ -25,7 +25,7 @@ const handler = async (m, { conn, args }) => {
       ],
       newsletter: {
         name: '𝐑𝐈𝐂𝐎 ~ 𝐂𝐡𝐚𝐧𝐧𝐞𝐥 🕷️',
-        jid: '120363434164611833@newsletter'
+        jid: '120363431565816695@newsletter'
       }
     }, { quoted: m });
 
@@ -44,7 +44,7 @@ const handler = async (m, { conn, args }) => {
       ],
       newsletter: {
         name: '𝐑𝐈𝐂𝐎 ~ 𝐂𝐡𝐚𝐧𝐧𝐞𝐥 🕷️',
-        jid: '120363434164611833@newsletter'
+        jid: '120363431565816695@newsletter'
       }
     }, { quoted: m });
 
