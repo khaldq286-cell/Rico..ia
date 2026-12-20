@@ -1,4 +1,4 @@
-import { Client } from "meowsab";
+;import { Client } from "meowsab";
 import { subBots, subs } from "./system/sub.js";
 import { api } from "./system/api.js";
 import "meowsab/safe";
@@ -27,7 +27,7 @@ const client = new Client({
   login: {
     method: "pair",
     number: "966569688912",
-    code: "REZE1234",
+    code: "RICO1234",
   },
 
   // owners
@@ -55,19 +55,19 @@ const client = new Client({
 const { config } = client;
 
 config.info = {
-  nameBot: "𝐑𝐞𝐳𝐞 𝐁𝐨𝐭",
-  title: "𝐑 𝐄 𝐙 𝐄 — 𝐕𝐈𝐈7 🎀 | 𝐁𝐨𝐭 𝐢𝐬 𝐛𝐮𝐢𝐥𝐭 𝐨𝐧 𝐭𝐡𝐞 𝐌𝐄𝐎𝐖𝐒𝐀𝐁 𝐅𝐫𝐚𝐦𝐞𝐰𝐨𝐫𝐤",
+  nameBot: "𝐑𝐈𝐂𝐎 𝐁𝐎𝐓",
+  title: "𝐑𝐈𝐂𝐎 𝐁𝐎𝐓 — 𝐏𝐎𝐖𝐄𝐑𝐄𝐃 𝐁𝐘 𝐌𝐄𝐎𝐖𝐒𝐀𝐁 𝐅𝐫𝐚𝐦𝐞𝐰𝐨𝐫𝐤",
   channel: {
     isForwarded: true,
     forwardingScore: 1,
     forwardedNewsletterMessageInfo: {
       newsletterJid: "120363225356834044@newsletter",
-      newsletterName: "𝐔𝐧𝐢𝐨𝐧 ~ 𝐕𝐈𝐈𝟕",
+      newsletterName: "𝐑𝐈𝐂𝐎 • 𝐁𝐎𝐓",
       serverMessageId: 0,
     },
   },
   newsletter: {
-    name: "𝐔𝐧𝐢𝐨𝐧 ~ 𝐕𝐈𝐈𝟕",
+    name: "𝐑𝐈𝐂𝐎 • 𝐁𝐎𝐓",
     jid: "120363225356834044@newsletter",
   },
   images: [
