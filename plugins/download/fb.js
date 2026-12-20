@@ -33,7 +33,7 @@ const handler = async (m, { conn, text, cli }) => {
       `⦑ ⏱️ ⦒ ⦂ المدة ↜ ⟦ ${data.duration || "?"} ⟧\n` +
       `⦑ 🎞️ ⦒ ⦂ الجودة ↜ ⟦ ${best.quality} ⟧\n\n` +
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`;
+      `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`;
 
     await conn.sendMessage(
       m.chat,
