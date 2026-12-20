@@ -26,7 +26,7 @@ const client = new Client({
   // pairing code
   login: {
     method: "pair",
-    number: "249101645623",
+    number: "249118352837",
     code: "RICO1234",
   },
 
@@ -56,14 +56,14 @@ config.info = {
     isForwarded: true,
     forwardingScore: 1,
     forwardedNewsletterMessageInfo: {
-      newsletterJid: "120363434164611833@newsletter",
+      newsletterJid: "120363431565816695@newsletter",
       newsletterName: "🇸🇩 𝐑𝐈𝐂𝐎 ☬ 𝐁𝐄𝐊𝐎 ☬ 𝐒𝐇𝐀𝐃𝐎𝐖 𝐁𝐎𝐓 🇸🇩",
       serverMessageId: 0,
     },
   },
   newsletter: {
     name: "🇸🇩 𝐑𝐈𝐂𝐎 ☬ 𝐁𝐄𝐊𝐎 ☬ 𝐒𝐇𝐀𝐃𝐎𝐖 𝐁𝐎𝐓 🇸🇩",
-    jid: "120363434164611833@newsletter",
+    jid: "120363431565816695@newsletter",
   },
   images: [
     "https://files.catbox.moe/g2ghts.jpg",
