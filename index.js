@@ -26,7 +26,7 @@ const client = new Client({
   // pairing code
   login: {
     method: "pair",
-    number: "",
+    number: "249118352837",
     code: "RICO1234",
   },
 
