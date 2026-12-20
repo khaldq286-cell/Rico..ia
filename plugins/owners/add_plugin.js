@@ -9,7 +9,7 @@ const handler = async (m, { conn, text, command, cli }) => {
       `\u200F⦑ ➊ ⦒ ⦂ .${command} مسار_الملف الكود\n` +
       `\u200F⦑ ➋ ⦒ ⦂ أو رد على الكود واكتب ↜ ⟦ .${command} \u200Etest.js\u200F ⟧\n\n` +
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `\u200E> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+      `\u200E> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`
     );
   }
 
