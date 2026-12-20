@@ -10,8 +10,8 @@ const handler = async (m, { conn, command, args }) => {
               `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
               `*『 🪻 اختار التفعيل اللي عايزه من الزرار 』*\n\n` +
               `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-              `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`,
-        footer: "reze ⇆ 𝐛𝐲 : 𝐕𝐈𝐈𝟕",
+              `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`,
+        footer: "𝐑𝐈𝐂𝐎 • 𝐁𝐎𝐓",
         buttons: [
           {
             name: "single_select",
@@ -49,7 +49,7 @@ const handler = async (m, { conn, command, args }) => {
           }
         ],
         newsletter: {
-          name: '𝐕𝐈𝐈7 ~ 𝐂𝐡𝐚𝐧𝐧𝐞𝐥 🕷️',
+          name: '𝐑𝐈𝐂𝐎 • 𝐁𝐎𝐓',
           jid: '120363225356834044@newsletter'
         }
       }, { quoted: m });
@@ -75,7 +75,7 @@ const handler = async (m, { conn, command, args }) => {
       `⦑ ➊ ⦒ ⦂ ${names[type]}\n` +
       `⦑ ➋ ⦒ ⦂ الـحـالـة ↜ ⟦ ${global.db.groups[m.chat][type] ? "مـفـعـل ✅" : "مـعـطـل ❌"} ⟧\n\n` +
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+      `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷ `
     );
   }
 
@@ -86,7 +86,7 @@ const handler = async (m, { conn, command, args }) => {
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
       `⦑ ➊ ⦒ ⦂ .بـان @شـخـص\n\n` +
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+      `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`
     );
 
     if (!global.db.users) global.db.users = {};
@@ -113,7 +113,7 @@ const handler = async (m, { conn, command, args }) => {
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
       `⦑ ➊ ⦒ ⦂ .فـك_بـان @شـخـص\n\n` +
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+      `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎╷`
     );
 
     if (global.db.users?.[mentioned]) {
@@ -127,7 +127,7 @@ const handler = async (m, { conn, command, args }) => {
             `⦑ ➊ ⦒ ⦂ الـمـسـتـخـدم ↜ ⟦ @${mentioned.split('@')[0]} ⟧\n` +
             `⦑ ➋ ⦒ ⦂ الـحـالـة ↜ ⟦ مـفـعـول ✅ ⟧\n\n` +
             `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-            `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`, 
+            `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎╷`, 
       mentions: [mentioned] 
     }, { quoted: m });
     return;
