@@ -10,9 +10,9 @@ const handler = async (m, { conn, text, command, cli }) => {
       `*⪩ طريقة الاستخدام: ↯ •*\n` +
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
       `⦑ ➊ ⦒ ⦂ .${command} ↜ ⟦ ابـحـث عـن أي مـعـلـومـة ⟧\n` +
-      `⦑ ➋ ⦒ ⦂ مثال ↜ ⟦ .${command} مصر ⟧\n\n` +
+      `⦑ ➋ ⦒ ⦂ مثال ↜ ⟦ .${command} السودان ⟧\n\n` +
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+      `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`
     );
   }
 
@@ -33,7 +33,7 @@ const handler = async (m, { conn, text, command, cli }) => {
       `⦑ 📌 ⦒ ⦂ الـعـنـوان ↜ ⟦ ${data.title || query} ⟧\n\n` +
       `${data.description.trim()}\n\n` +
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`;
+      `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`;
 
     if (data.image) {
       try {
