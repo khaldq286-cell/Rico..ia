@@ -63,7 +63,7 @@ const handler = async (m, { conn, bot, config, cli }) => {
     `⦑ 🔴 ⦒ ⦂ المنفصل ↜ ⟦ ${subCount - subConnected} ⟧\n\n` +
     `⦑ 👑 ⦒ ⦂ المالكين ↜ ⟦ ${owners.length} ⟧\n\n` +
     `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-    `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`;
+    `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`;
 
   await conn.linkPreview(
     m.chat,
@@ -73,7 +73,7 @@ const handler = async (m, { conn, bot, config, cli }) => {
       height: 438,
       width: 734,
       title:
-        "𝐑 𝐄 𝐙 𝐄 — 𝐕𝐈𝐈7 🪻 | 𝐁𝐨𝐭 𝐢𝐬 𝐛𝐮𝐢𝐥𝐭 𝐨𝐧 𝐭𝐡𝐞 𝐌𝐄𝐎𝐖𝐒𝐀𝐁 𝐅𝐫𝐚𝐦𝐞𝐰𝐨𝐫𝐤",
+        "𝐑 𝐈 𝐂 𝐎 — 𝐁𝐎𝐓 🪻 | 𝐁𝐨𝐭 𝐢𝐬 𝐛𝐮𝐢𝐥𝐭 𝐨𝐧 𝐭𝐡𝐞 𝐌𝐄𝐎𝐖𝐒𝐀𝐁 𝐅𝐫𝐚𝐦𝐞𝐰𝐨𝐫𝐤",
       description: "𝙰 𝚋𝚘𝚝 𝚝𝚘 𝚝𝚎𝚜𝚝 𝚝𝚑𝚎 𝚗𝚎𝚠 𝚏𝚛𝚊𝚖𝚎𝚠𝚘𝚛𝚔",
     },
     { quoted: m }
