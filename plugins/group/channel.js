@@ -6,7 +6,7 @@ const handler = async (m, { conn, text, command }) => {
       `⦑ ➊ ⦒ ⦂ .${command} ↜ ⟦ رابط_القناة أو كود الدعوة ⟧\n` +
       `⦑ ➋ ⦒ ⦂ مثال ↜ ⟦ .${command} https://whatsapp.com/channel/CODE ⟧\n\n` +
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+      `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`
     );
 
   try {
@@ -38,7 +38,7 @@ const handler = async (m, { conn, text, command }) => {
     msg += `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n`;
     msg += `⦑ ➊ ⦒ ⦂ ${desc}\n\n`;
     msg += `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n`;
-    msg += `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`;
+    msg += `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`;
 
     const img = meta.preview?.direct_path
       ? "https://mmg.whatsapp.net" + meta.preview.direct_path
@@ -48,7 +48,7 @@ const handler = async (m, { conn, text, command }) => {
       m.chat,
       {
         text: msg,
-        footer: "𝐫𝐞𝐳𝐞 ↚ 𝐕𝐈𝐈𝟕",
+        footer: "𝐫𝐢𝐜𝐨 ↚ 𝐑𝐈𝐂𝐎",
         image: img,
         buttons: [
           {
@@ -61,7 +61,7 @@ const handler = async (m, { conn, text, command }) => {
         ],
         newsletter: {
           name: "Channel",
-          jid: "120363409527479223@newslette",
+          jid: "120363434164611833@newsletter",
         },
       },
       { quoted: m }
@@ -72,7 +72,7 @@ const handler = async (m, { conn, text, command }) => {
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
       `⦑ ➊ ⦒ ⦂ تأكد من الرابط أو الكود\n\n` +
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+      `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`
     );
   }
 };
