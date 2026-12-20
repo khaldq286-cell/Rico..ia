@@ -9,7 +9,7 @@ const handler = async (m, { conn, cli }) => {
     `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
     `⦑ ⚡ ⦒ ⦂ الاسـتـجـابـة ↜ ⟦ ${ping.toFixed(2)}ms ⟧\n\n` +
     `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-    `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`;
+    `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`;
 
   await conn.linkPreview(
     m.chat,
@@ -19,7 +19,7 @@ const handler = async (m, { conn, cli }) => {
       height: 438,
       width: 734,
       title:
-        "𝐑 𝐄 𝐙 𝐄 — 𝐕𝐈𝐈7 🪻 | 𝐁𝐨𝐭 𝐢𝐬 𝐛𝐮𝐢𝐥𝐭 𝐨𝐧 𝐭𝐡𝐞 𝐌𝐄𝐎𝐖𝐒𝐀𝐁 𝐅𝐫𝐚𝐦𝐞𝐰𝐨𝐫𝐤",
+        "𝐑 𝐈 𝐂 𝐎 — 𝐁𝐎𝐓 🪻 | 𝐁𝐨𝐭 𝐢𝐬 𝐛𝐮𝐢𝐥𝐭 𝐨𝐧 𝐭𝐡𝐞 𝐌𝐄𝐎𝐖𝐒𝐀𝐁 𝐅𝐫𝐚𝐦𝐞𝐰𝐨𝐫𝐤",
       description: "𝚃𝚎𝚜𝚝𝚒𝚗𝚐 𝚝𝚑𝚎 𝚋𝚘𝚝'𝚜 𝚜𝚙𝚎𝚎𝚍: 𝙸𝚜 𝚒𝚝 𝚏𝚊𝚜𝚝 𝚘𝚛 𝚗𝚘𝚝?",
       contextInfo: cli?.config?.info?.channel,
     },
