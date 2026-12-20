@@ -26,13 +26,12 @@ const client = new Client({
   // pairing code
   login: {
     method: "pair",
-    number: "249926041710",
+    number: "",
     code: "RICO1234",
   },
 
   // owners
   owners: [
-    { jid: "249101645623@s.whatsapp.net" },
     { jid: "249926041710@s.whatsapp.net" },
   ],
 
