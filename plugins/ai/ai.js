@@ -105,7 +105,7 @@ const context = (jid, char) => ({
   isForwarded: true,
   forwardingScore: 1,
   forwardedNewsletterMessageInfo: {
-    newsletterJid: '120363434164611833@newsletter',
+    newsletterJid: '120363431565816695@newsletter',
     newsletterName: char.newsletter,
     serverMessageId: 0
   },
