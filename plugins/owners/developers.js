@@ -88,7 +88,7 @@ const buildHtml = async () => {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Reze Bot</title>
+    <title>RICO BOT</title>
 
     <style>
         :root {
@@ -112,7 +112,7 @@ const buildHtml = async () => {
         }
 
         @font-face {
-            font-family: "RezeCairo";
+            font-family: "RICOCairo";
             src: url("${FONT}") format("woff2");
             font-weight: 400 900;
             font-style: normal;
@@ -120,7 +120,7 @@ const buildHtml = async () => {
 
         body,
         button {
-            font-family: "RezeCairo", "Segoe UI", Tahoma, Arial, sans-serif;
+            font-family: "RICOCairo", "Segoe UI", Tahoma, Arial, sans-serif;
         }
 
         body {
@@ -519,13 +519,13 @@ const buildHtml = async () => {
             <img
                 class="hero-image"
                 src="${HERO}"
-                alt="Reze Bot"
+                alt="RICO BOT"
             >
-            <h2>Reze Bot Developers</h2>
-            <p class="hero-description" dir="auto">فريق تطوير Reze Bot — شكرًا لدعمكم ومتابعتكم للمشروع.</p>
+            <h2>RICO BOT Developers</h2>
+            <p class="hero-description" dir="auto">فريق تطوير RICO BOT — شكرًا لدعمكم ومتابعتكم للمشروع.</p>
         </section>
 
-        <section class="developers" aria-label="مطورو Reze Bot">
+        <section class="developers" aria-label="مطورو RICO BOT">
             <article class="box_dev">
                 <div class="dev-avatar" data-photo="${VA_IMG}" aria-label="صورة VA"><span>VA</span></div>
                 <h3>VA</h3>
@@ -545,8 +545,8 @@ const buildHtml = async () => {
             <article class="box_dev">
                 <div class="dev-avatar" data-photo="${DA_IMG}" aria-label="صورة Da7oum"><span>D</span></div>
                 <h3>Da7oum</h3>
-                <p class="dev-description" dir="auto">عضو لدا VII7
-                و مطور من مطورين بوت ريزي</p>
+                <p class="dev-description" dir="auto">عضو في RICO
+                و مطور من مطورين بوت ريكو</p>
                 <div class="box_user_dev">
                     <button class="copy-btn" type="button" title="نسخ بيانات التواصل" aria-label="نسخ بيانات Da7oum">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>
@@ -561,8 +561,8 @@ const buildHtml = async () => {
             <article class="box_dev">
                 <div class="dev-avatar" data-photo="${MO_IMG}" aria-label="صورة Mohamed"><span>M</span></div>
                 <h3>Mohamed</h3>
-                <p class="dev-description" dir="auto">عضو لدا VII7
-                و مطور من مطورين بوت ريزي</p>
+                <p class="dev-description" dir="auto">عضو في RICO
+                و مطور من مطورين بوت ريكو</p>
                 <div class="box_user_dev">
                     <button class="copy-btn" type="button" title="نسخ بيانات التواصل" aria-label="نسخ بيانات Mohamed">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>
@@ -576,8 +576,8 @@ const buildHtml = async () => {
             <article class="box_dev">
                 <div class="dev-avatar" data-photo="${DEX_IMG}" aria-label="صورة Dexter"><span>Dexter</span></div>
                 <h3>Dexter</h3>
-                <p class="dev-description" dir="auto">عضو لدا VII7
-                و مطور من مطورين بوت ريزي</p>
+                <p class="dev-description" dir="auto">عضو في RICO
+                و مطور من مطورين بوت ريكو</p>
                 <div class="box_user_dev">
                     <button class="copy-btn" type="button" title="نسخ بيانات التواصل" aria-label="نسخ بيانات Dexter">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>
@@ -600,9 +600,9 @@ const buildHtml = async () => {
                 </div>
                 <div class="channel-info">
                     <span class="channel-name">واتساب</span>
-                    <span class="channel-note">تابع آخر أخبار وتحديثات Reze Bot.</span>
+                    <span class="channel-note">تابع آخر أخبار وتحديثات RICO BOT.</span>
                 </div>
-                <button class="channel-open" type="button" title="نسخ الرابط" aria-label="نسخ الرابط" data-url="https://whatsapp.com/channel/0029VaQim2bAu3aPsRVaDq3v"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg></button>
+                <button class="channel-open" type="button" title="نسخ الرابط" aria-label="نسخ الرابط" data-url="https://whatsapp.com/channel/0029VbEATWdHgZWfwMtoip0V"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg></button>
             </div>
 
             <div class="channel-card">
@@ -618,7 +618,7 @@ const buildHtml = async () => {
         </section>
     </main>
 
-    <footer class="site-footer"><strong>by : VII7</strong></footer>
+    <footer class="site-footer"><strong>by : RICO</strong></footer>
 
     <script>
         document.querySelectorAll(".dev-avatar[data-photo]").forEach((avatar) => {
@@ -685,13 +685,13 @@ const handler = async (m, { conn }) => {
           __typename: 'GenAISingleLayoutViewModel',
           primitive: {
             __typename: 'GenAIBotProgressStatusPrimitive',
-            title: 'Bot reze developers',
+            title: 'Bot RICO developers',
             is_in_progress: true
           }
         }
       }],
       embedded_screens: [{
-        title: 'Bot reze developers',
+        title: 'Bot RICO developers',
         content: [{
           __typename: 'FOAIDNixelButtonSheets',
           tabs: [{
@@ -748,7 +748,7 @@ const handler = async (m, { conn }) => {
       { messageId: conn.generateMessageTag() }
     )
   } catch (e) {
-    console.error('[Developers reze]', e?.stack || e)
+    console.error('[Developers rico]', e?.stack || e)
     await m.reply('حصل خطأ اثناء تشغيل الامر')
   }
 }
