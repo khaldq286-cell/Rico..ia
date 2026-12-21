@@ -249,23 +249,77 @@
       title: "📝 ابلاغ",
       html: `
         <p class="muted">مرحبا بك في RICO BOT، هل لديك مشكلة؟</p>
-        <p class="muted">اترك رقم هاتفك لتواصل المطور معك</p>
-        <input class="field" id="rpNum" type="tel" inputmode="numeric" dir="ltr" placeholder="رقم هاتفك">
-        <textarea class="field" id="rpMsg" placeholder="مثال: البوت مش مشغال معاي..."></textarea>
+        <p class="muted">اترك رقم هاتفك ليتواصل المطور معك</p>
+        <div class="num-row">
+          <input class="field cc" id="rpCc" type="tel" inputmode="numeric" dir="ltr" value="249" aria-label="رمز الدولة">
+          <input class="field" id="rpNum" type="tel" inputmode="numeric" dir="ltr" placeholder="9xxxxxxxx" aria-label="الرقم">
+        </div>
+        <button class="main-btn" id="rpCheck">فحص رقمي 🍷</button>
+        <div id="rpChk" class="chk hidden"></div>
+        <textarea class="field" id="rpMsg" placeholder="أدخل بلاغك (مثال: البوت مش مشغال معاي...)"></textarea>
         <button class="main-btn" id="rpSend">إرسال البلاغ 📝</button>
         <div class="answer" id="rpAns" style="display:none"></div>`,
       bind() {
+        const fullNumber = () =>
+          ($("rpCc").value.replace(/\D/g, "") + $("rpNum").value.replace(/\D/g, ""));
+
+        // إرسال بلاغ أو شكوى للسيرفر
+        async function sendReport(phone, message, type) {
+          const res = await fetch(`${location.origin}/api/report`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ phone, message, type }),
+          });
+          if (!res.ok) throw new Error();
+        }
+
+        // فحص الحظر
+        $("rpCheck").onclick = async () => {
+          const number = fullNumber();
+          const box = $("rpChk");
+          if (!detectCountry(number) || number.length < 9) {
+            return showAns("rpAns", "اكتب رقم صحيح بكود الدولة", true);
+          }
+          box.className = "chk";
+          box.innerHTML = "<div class=\"muted\">جاري فحص الرقم... 🔍</div>";
+          try {
+            const { data } = await api("check", number, {}, 10000);
+            if (data?.blocked) {
+              box.className = "chk blocked";
+              box.innerHTML = `
+                <div class="bad-x" aria-hidden="true">✕</div>
+                <p>هذا الرقم قد تم حظره من استخدام البوت</p>
+                <div class="row-btns">
+                  <button id="rpComplain">إرسال شكوى</button>
+                  <button id="rpCancel" class="danger">إلغاء</button>
+                </div>`;
+              $("rpCancel").onclick = () => { box.className = "chk hidden"; box.innerHTML = ""; };
+              $("rpComplain").onclick = async () => {
+                try {
+                  await sendReport(number, "شكوى حظر الرقم", "complaint");
+                  box.innerHTML = "<p>تم إرسال الشكوى ✅ سوف نعلمك لماذا تم حظر رقمك خلال 24 ساعة، وقد يصلك الرد كإشعار بعد يوم أو أسبوع.</p>";
+                } catch {
+                  showAns("rpAns", "فشل إرسال الشكوى، جرب بعد شوية", true);
+                }
+              };
+            } else {
+              box.className = "chk ok";
+              box.innerHTML = "<div>الرقم غير محظور ✅ اكمل بلاغك بالأسفل</div>";
+            }
+          } catch {
+            box.className = "chk hidden";
+            box.innerHTML = "";
+            showAns("rpAns", "فشل فحص الرقم، أعد المحاولة", true);
+          }
+        };
+
+        // إرسال البلاغ
         $("rpSend").onclick = async () => {
-          const phone = $("rpNum").value.replace(/\D/g, "");
+          const phone = fullNumber();
           const msg = $("rpMsg").value.trim();
           if (!phone || !msg) return showAns("rpAns", "اكتب رقمك وبلاغك أولاً", true);
           try {
-            const res = await fetch(`${location.origin}/api/report`, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ phone, message: msg }),
-            });
-            if (!res.ok) throw new Error();
+            await sendReport(phone, msg, "report");
             showAns("rpAns", "تم إرسال البلاغ، المطور بيرد عليك قريباً ✅", false);
           } catch {
             showAns("rpAns", "الخدمة مش متاحة الآن، جرب بعد شوية", true);
