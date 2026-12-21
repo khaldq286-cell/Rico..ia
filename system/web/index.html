@@ -1,63 +1,99 @@
 <!DOCTYPE html>
-<html lang="ar">
-
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RICO Sub | Deploy RICO WhatsApp Bot</title>
-  <meta name="description" content="Official RICO Sub website to instantly deploy and link the RICO WhatsApp bot using a direct pairing code. تنصيب وربط بوت ريكو على واتساب فورًا عبر كود الربط المباشر.">
-  <meta name="keywords" content="RICO Sub, deploy RICO bot, RICO bot, WhatsApp bot deploy, WhatsApp bot, pairing code, تنصيب بوت ريكو, بوت ريكو, تنصيب بوت واتساب, بوت واتساب, كود الربط">
+  <title>RICO Sub | تنصيب بوت ريكو</title>
+  <meta name="description" content="RICO Sub: نصّب بوتك الفرعي على واتساب عبر كود الاقتران.">
+  <meta name="theme-color" content="#0B0812">
   <meta name="author" content="RICO">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#0B0812">
   <link rel="canonical" href="https://kzp4ycb5oa.apps.bot-hosting.cloud/">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="RICO Sub">
-  <meta property="og:title" content="RICO Sub | Deploy RICO WhatsApp Bot">
-  <meta property="og:description" content="Official RICO Sub website to instantly deploy and link the RICO WhatsApp bot using a direct pairing code.">
-  <meta property="og:url" content="https://kzp4ycb5oa.apps.bot-hosting.cloud/">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="RICO Sub | Deploy RICO WhatsApp Bot">
-  <meta name="twitter:description" content="Official RICO Sub website to instantly deploy and link the RICO WhatsApp bot using a direct pairing code.">
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "RICO Sub - Deploy RICO Bot",
-      "alternateName": ["RICO Sub", "RICO Bot", "Deploy RICO Bot", "بوت ريكو", "تنصيب بوت ريكو", "تنصيب بوت واتساب"],
-      "url": "https://kzp4ycb5oa.apps.bot-hosting.cloud/",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "All",
-      "inLanguage": ["en", "ar"],
-      "description": "Easily deploy and link the RICO WhatsApp bot using a direct pairing code. تنصيب وربط بوت ريكو على واتساب بسهولة عبر كود الربط."
-    }
-  </script>
   <link rel="stylesheet" href="/style.css">
 </head>
-
 <body>
-  <header>
-    <h1>RICO Sub</h1>
-  </header>
 
-  <div class="box-sub">
-    <h1>أهلاً بك في RICO BOT 🪻</h1>
-    <p>نصّب بوتك في ثواني: اكتب رقم واتساب ببداية كود الدولة، واطلب الكود، وادخله من جهازك. 🚀</p>
-    <h1>رقم التنصيب</h1>
-    <input type="tel" id="num" value="249" placeholder="249xxxxxxxxx" />
-    <button type="button" id="submitBtn">طلب الكود</button>
-    <div id="codeBox" class="code-box"></div>
-    <button type="button" id="copyBtn" style="display:none">نسخ الكود</button>
-    <button type="button" id="disconnectBtn" style="display:none">قطع الاتصال</button>
-    <p id="statusMsg" class="status-msg"></p>
-    <p>شكراً لاختيارك RICO ❤️</p>
+  <!-- شاشة البداية (صفراء) -->
+  <div id="splash">
+    <div class="swirl s1"></div>
+    <div class="swirl s2"></div>
+    <div class="swirl s3"></div>
+    <div class="sp-title">RICO BOT</div>
+    <div class="sp-bar"><i></i></div>
+    <div class="sp-txt">جاري التحميل...</div>
   </div>
 
-  <footer>
-    <p>by : RICO</p>
-  </footer>
+  <!-- الترحيب -->
+  <main id="welcome" class="hidden">
+    <img id="botImg" src="bg.jpg" alt="RICO BOT">
+    <h1 class="wel-title">WELCOME TO RICO BOT</h1>
+    <p class="wel-sub">ويلكم في بوت ريكو 🪻</p>
+    <button id="openInstall" class="elec">⚡ شغل بوتك الفرعي</button>
+  </main>
 
+  <!-- نافذة التنصيب -->
+  <section id="install" class="sheet hidden">
+    <div class="sheet-card">
+      <button class="x" data-close="install" aria-label="إغلاق">✕</button>
+      <h2>تنصيب بوتك الفرعي</h2>
+      <p class="muted">ادخل رقمك</p>
+
+      <div class="country-box">
+        <span id="flag">🇸🇩</span>
+        <span id="cname">السودان</span>
+      </div>
+      <input id="num" type="tel" inputmode="numeric" dir="ltr" value="249" placeholder="249 ¦ 9xxxxxxxx">
+
+      <button id="submitBtn" class="main-btn">تنصيب🚀</button>
+      <div id="statusLine" class="muted"></div>
+
+      <div id="codeWrap" class="hidden">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 120 120" class="ring">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#a855f7"/>
+                <stop offset="100%" stop-color="#38bdf8"/>
+              </linearGradient>
+            </defs>
+            <circle cx="60" cy="60" r="54" class="ring-bg"/>
+            <circle id="ringFg" cx="60" cy="60" r="54" class="ring-fg"/>
+          </svg>
+          <div class="ring-time"><span id="tt">120</span>ث</div>
+        </div>
+        <div id="codeBox" class="code"></div>
+        <button id="copyBtn" class="main-btn">📋 نسخ الكود</button>
+      </div>
+
+      <div id="okNote" class="ok-note hidden">
+        تم ربط بوتك الفرعي الان صار RICO BOT جاهز للعمل 🎉<br>
+        انتظر حتى يتم مزامنة التطبيق مع البوت، ونمتى لك قضاء أفضل جلسة مع RICO BOT مساعدك الذكي. جرب كتابة <b>.اوامر</b>
+      </div>
+
+      <div class="row-btns">
+        <button id="disconnectBtn" class="danger hidden">قطع الاتصال🚮</button>
+        <button id="reconnectBtn" class="hidden">اعادة الاتصال 🔄</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- نوافذ الشريط السفلي -->
+  <section id="panel" class="sheet hidden">
+    <div class="sheet-card">
+      <button class="x" data-close="panel" aria-label="إغلاق">✕</button>
+      <h2 id="panelTitle"></h2>
+      <div id="panelBody"></div>
+    </div>
+  </section>
+
+  <nav class="bottom-bar">
+    <button data-open="report">📝 ابلاغ</button>
+    <button id="startBtn">▶ START</button>
+    <button data-open="ai">🤖 AI</button>
+    <button data-open="status">📡 حالة</button>
+  </nav>
+
+  <div id="toast"></div>
   <script src="/script.js"></script>
 </body>
-
 </html>
