@@ -75,3 +75,21 @@ textarea.field{min-height:110px;resize:vertical}
 #toast{position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-120px);background:rgba(20,12,30,.95);border:1px solid var(--purple);padding:10px 16px;border-radius:14px;z-index:99;transition:transform .25s;font-weight:700;max-width:90vw;text-align:center}
 #toast.show{transform:translateX(-50%) translateY(0)}
 #toast.bad{border-color:var(--bad)}
+
+
+/* ---- فحص الحظر (ابلاغ) ---- */
+.num-row { display: flex; gap: 8px; }
+.num-row .cc { width: 84px; flex: 0 0 84px; }
+.num-row .field:not(.cc) { flex: 1; }
+.chk { margin: 10px 0; padding: 12px; border-radius: 12px; text-align: center; }
+.chk p { margin: 8px 0; }
+.chk.ok { border: 1px solid #38E577; color: #38E577; }
+.chk.blocked { border: 1px solid #FF4D6D; }
+.chk.hidden { display: none; }
+.bad-x {
+  width: 56px; height: 56px; margin: 0 auto;
+  border-radius: 50%; background: #FF4D6D; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; font-weight: 900;
+  box-shadow: 0 0 14px rgba(255, 77, 109, .5);
+}
