@@ -19,7 +19,7 @@ const client = new Client({
 
   // session
   sessionStorage: {
-    type: "sqlite",          
+    type: "sqlite",
     path: "./session",
   },
 
@@ -75,10 +75,11 @@ config.info = {
 
 /* ========== Send the error to owner ======== */
 
-const conn = client.sock;
 const owner = client.owners?.[0]?.jid;
 
 client.on("error", async (err) => {
+  // نقرأ client.sock وقت الخطأ نفسه، مش وقت تحميل الملف (وقتها بيكون undefined)
+  const conn = client.sock;
   if (!conn || !owner) return;
 
   const errorText = String(err?.stack || err?.message || err).slice(0, 3500);
@@ -94,6 +95,7 @@ client.on("error", async (err) => {
 
 const plugins = client.plug();
 plugins.notification(notifications);
+
 /* ========== Starting & Server ======== */
 
 const CHANNEL_INVITE = "0029VbEATWdHgZWfwMtoip0V";
@@ -108,9 +110,9 @@ const start = async () => {
   } catch (e) {
     console.error("CHANNEL LOOKUP FAILED", e.message);
   }
+  // subBots() بيشغّل subs.start() جوّاه، فما محتاجين نشغّله تاني هنا
   await subBots(client);
-  await subs.start()
-  await api({ client, subs })
+  await api({ client, subs });
 };
 
 start().catch((err) => {
