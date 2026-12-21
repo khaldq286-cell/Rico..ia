@@ -1,175 +1,377 @@
-const API = `${location.origin}/api/sub`;
+(function () {
+  const API = `${location.origin}/api/sub`;
+  const $ = id => document.getElementById(id);
+  const CODE_SECONDS = 120;
+  const RING_C = 339.29;
 
-const $ = id => document.getElementById(id);
-const input = $("num");
-const btn = $("submitBtn");
-const codeEl = $("codeBox");
-const copyBtn = $("copyBtn");
-const msgEl = $("statusMsg");
-const countEl = $("botsCount");
+  // ---------- الدول العربية ----------
+  const COUNTRIES = [
+    { c: "249", n: "السودان", f: "🇸🇩" }, { c: "20", n: "مصر", f: "🇪🇬" },
+    { c: "966", n: "السعودية", f: "🇸🇦" }, { c: "971", n: "الإمارات", f: "🇦🇪" },
+    { c: "965", n: "الكويت", f: "🇰🇼" }, { c: "974", n: "قطر", f: "🇶🇦" },
+    { c: "973", n: "البحرين", f: "🇧🇭" }, { c: "968", n: "عُمان", f: "🇴🇲" },
+    { c: "967", n: "اليمن", f: "🇾🇪" }, { c: "962", n: "الأردن", f: "🇯🇴" },
+    { c: "963", n: "سوريا", f: "🇸🇾" }, { c: "964", n: "العراق", f: "🇮🇶" },
+    { c: "961", n: "لبنان", f: "🇱🇧" }, { c: "970", n: "فلسطين", f: "🇵🇸" },
+    { c: "212", n: "المغرب", f: "🇲🇦" }, { c: "213", n: "الجزائر", f: "🇩🇿" },
+    { c: "216", n: "تونس", f: "🇹🇳" }, { c: "218", n: "ليبيا", f: "🇱🇾" },
+    { c: "222", n: "موريتانيا", f: "🇲🇷" }, { c: "252", n: "الصومال", f: "🇸🇴" },
+    { c: "253", n: "جيبوتي", f: "🇩🇯" }, { c: "269", n: "جزر القمر", f: "🇰🇲" },
+  ];
 
-let watchToken = 0;
-let watchTimer = null;
-
-const url = (endpoint, number) => {
-  const q = new URLSearchParams({ t: Date.now() });
-  if (number) q.set("number", number);
-  return `${API}/${endpoint}?${q}`;
-};
-
-const msg = (text, type) => {
-  msgEl.textContent = text;
-  msgEl.className = `status-msg ${type}`;
-  msgEl.style.display = "block";
-};
-
-const code = text => {
-  codeEl.textContent = text ?? "";
-  codeEl.style.display = text ? "block" : "none";
-  copyBtn.style.display = text ? "block" : "none";
-};
-
-const get = async (endpoint, number = null, timeout = 15000) => {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), timeout);
-  try {
-    const res = await fetch(url(endpoint, number), {
-      cache: "no-store",
-      signal: ctrl.signal,
-    });
-    const text = await res.text();
-    return { ok: res.ok, data: text ? JSON.parse(text) : null };
-  } finally {
-    clearTimeout(timer);
+  function detectCountry(digits) {
+    let best = null;
+    for (const co of COUNTRIES) {
+      if (digits.startsWith(co.c) && (!best || co.c.length > best.c.length)) best = co;
+    }
+    return best;
   }
-};
 
-const savedCode = n => sessionStorage.getItem(`rico_${n}`) ?? "";
-const saveCode = (n, c) => sessionStorage.setItem(`rico_${n}`, c);
-const clearCode = n => sessionStorage.removeItem(`rico_${n}`);
-
-async function refreshCount() {
-  try {
-    const { data } = await get("count", null, 8000);
-    countEl.textContent = data?.count ?? "-";
-  } catch {
-    countEl.textContent = "-";
+  function refreshCountry() {
+    const co = detectCountry($("num").value.replace(/\D/g, ""));
+    $("flag").textContent = co ? co.f : "🌍";
+    $("cname").textContent = co ? co.n : "دولة غير معروفة";
+    $("cname").style.color = co ? "" : "#FF4D6D";
+    $("num").classList.toggle("bad", !co);
   }
-}
 
-function stopWatch() {
-  watchToken++;
-  clearTimeout(watchTimer);
-  watchTimer = null;
-}
+  // ---------- أدوات ----------
+  function toast(text, bad) {
+    const t = $("toast");
+    t.textContent = text;
+    t.className = "show" + (bad ? " bad" : "");
+    clearTimeout(toast.t);
+    toast.t = setTimeout(() => (t.className = ""), 2600);
+  }
 
-function startWatch(number) {
-  stopWatch();
-  const token = watchToken;
+  function statusLine(text, type) {
+    const s = $("statusLine");
+    s.textContent = text || "";
+    s.className = type || "";
+  }
 
-  const step = async () => {
-    if (token !== watchToken) return;
+  async function api(endpoint, number, opts = {}, timeout = 15000) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeout);
+    const q = new URLSearchParams({ t: Date.now() });
+    if (number) q.set("number", number);
+    try {
+      const res = await fetch(`${API}/${endpoint}?${q}`, {
+        method: opts.method || "GET",
+        cache: "no-store",
+        signal: ctrl.signal,
+      });
+      const text = await res.text();
+      return { ok: res.ok, data: text ? JSON.parse(text) : null };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  // ---------- شاشة البداية ثم الترحيب ----------
+  const splash = $("splash");
+  setTimeout(() => {
+    splash.classList.add("out");
+    setTimeout(() => {
+      splash.remove();
+      $("welcome").classList.remove("hidden");
+    }, 500);
+  }, 5000);
+
+  // ---------- التنصيب ----------
+  let watchToken = 0;
+  let watchTimer = null;
+  let countdown = null;
+
+  function stopWatch() {
+    watchToken++;
+    clearTimeout(watchTimer);
+    watchTimer = null;
+    clearInterval(countdown);
+  }
+
+  function saveCode(n, c) { try { sessionStorage.setItem(`rico_${n}`, c); } catch {} }
+  function savedCode(n) { try { return sessionStorage.getItem(`rico_${n}`) ?? ""; } catch { return ""; } }
+  function clearCode(n) { try { sessionStorage.removeItem(`rico_${n}`); } catch {} }
+
+  function showCode(code, number) {
+    $("codeBox").textContent = code || "";
+    $("codeWrap").classList.toggle("hidden", !code);
+    $("disconnectBtn").classList.toggle("hidden", !code);
+    if (!code) return;
+    startCountdown(number);
+  }
+
+  function startCountdown(number) {
+    clearInterval(countdown);
+    let left = CODE_SECONDS;
+    const fg = $("ringFg");
+    const paint = () => {
+      $("tt").textContent = left;
+      fg.style.strokeDashoffset = RING_C * (1 - left / CODE_SECONDS);
+    };
+    paint();
+    countdown = setInterval(() => {
+      left--;
+      paint();
+      if (left <= 0) {
+        clearInterval(countdown);
+        $("codeBox").textContent = "انتهى الكود";
+        $("copyBtn").classList.add("hidden");
+      }
+    }, 1000);
+  }
+
+  function watchLink(number) {
+    stopWatch();
+    const token = watchToken;
+    const step = async () => {
+      if (token !== watchToken) return;
+      try {
+        const { data } = await api("status", number, {}, 8000);
+        if (data?.connected) {
+          stopWatch();
+          clearCode(number);
+          $("codeWrap").classList.add("hidden");
+          $("okNote").classList.remove("hidden");
+          $("reconnectBtn").classList.remove("hidden");
+          $("disconnectBtn").classList.remove("hidden");
+          statusLine("تم الربط بنجاح", "ok");
+          return;
+        }
+      } catch {}
+      if (token === watchToken) watchTimer = setTimeout(step, 2500);
+    };
+    watchTimer = setTimeout(step, 2500);
+  }
+
+  async function install() {
+    const number = $("num").value.replace(/\D/g, "");
+    if (!detectCountry(number) || number.length < 9) {
+      statusLine("اكتب رقم صحيح بكود الدولة", "err");
+      return;
+    }
+
+    stopWatch();
+    $("submitBtn").disabled = true;
+    $("okNote").classList.add("hidden");
+    $("reconnectBtn").classList.add("hidden");
+    $("disconnectBtn").classList.add("hidden");
+    $("codeWrap").classList.add("hidden");
 
     try {
-      const { data } = await get("status", number, 8000);
-      if (data?.connected) {
-        stopWatch();
-        clearCode(number);
-        code("");
-        msg("تم الربط بنجاح", "ok");
-        refreshCount();
+      statusLine("جاري الفحص...", "");
+      const { data: st } = await api("status", number);
+      if (st?.connected) {
+        statusLine("الرقم مربوط بالفعل", "err");
         return;
       }
-    } catch {}
 
-    if (token === watchToken) {
-      watchTimer = setTimeout(step, 2500);
+      statusLine("جاري توليد كود الاقتران...", "");
+      const { data } = await api("add", number, {}, 25000);
+      if (data?.success && data.code) {
+        saveCode(number, data.code);
+        showCode(data.code, number);
+        statusLine("اضغط على الكود لنسخه، وبانتظار الربط...", "ok");
+        watchLink(number);
+        return;
+      }
+
+      const old = data?.code ?? savedCode(number);
+      if (old) {
+        showCode(old, number);
+        statusLine("ده الكود الحالي", "ok");
+        watchLink(number);
+      } else {
+        statusLine("جلسة الرقم مفتوحة، انتظر قليلاً", "");
+        watchLink(number);
+      }
+    } catch {
+      const old = savedCode(number);
+      if (old) {
+        showCode(old, number);
+        statusLine("ده الكود الحالي", "");
+        watchLink(number);
+      } else {
+        statusLine("فشل الاتصال، أعد المحاولة", "err");
+      }
+    } finally {
+      $("submitBtn").disabled = false;
     }
+  }
+
+  async function disconnect() {
+    const number = $("num").value.replace(/\D/g, "");
+    if (!number) return statusLine("اكتب الرقم أولاً", "err");
+    if (!confirm("تبي تقطع الاتصال للرقم ده؟")) return;
+    try {
+      const { data } = await api("disconnect", number, { method: "POST" }, 15000);
+      if (!data?.success) throw new Error();
+      stopWatch();
+      clearCode(number);
+      $("codeWrap").classList.add("hidden");
+      $("okNote").classList.add("hidden");
+      $("reconnectBtn").classList.remove("hidden");
+      statusLine("تم قطع الاتصال", "ok");
+    } catch {
+      statusLine("فشل قطع الاتصال، أعد المحاولة", "err");
+    }
+  }
+
+  async function copyCode() {
+    const text = $("codeBox").textContent;
+    if (!text || text === "انتهى الكود") return;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    toast("تم نسخ الكود ✅");
+  }
+
+  function openInstall() {
+    $("install").classList.remove("hidden");
+    $("num").focus();
+  }
+
+  function closeSheet(id) {
+    $(id).classList.add("hidden");
+  }
+
+  // ---------- الشريط السفلي ----------
+  const PANELS = {
+    report: {
+      title: "📝 ابلاغ",
+      html: `
+        <p class="muted">مرحبا بك في RICO BOT، هل لديك مشكلة؟</p>
+        <p class="muted">اترك رقم هاتفك لتواصل المطور معك</p>
+        <input class="field" id="rpNum" type="tel" inputmode="numeric" dir="ltr" placeholder="رقم هاتفك">
+        <textarea class="field" id="rpMsg" placeholder="مثال: البوت مش مشغال معاي..."></textarea>
+        <button class="main-btn" id="rpSend">إرسال البلاغ 📝</button>
+        <div class="answer" id="rpAns" style="display:none"></div>`,
+      bind() {
+        $("rpSend").onclick = async () => {
+          const phone = $("rpNum").value.replace(/\D/g, "");
+          const msg = $("rpMsg").value.trim();
+          if (!phone || !msg) return showAns("rpAns", "اكتب رقمك وبلاغك أولاً", true);
+          try {
+            const res = await fetch(`${location.origin}/api/report`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ phone, message: msg }),
+            });
+            if (!res.ok) throw new Error();
+            showAns("rpAns", "تم إرسال البلاغ، المطور بيرد عليك قريباً ✅", false);
+          } catch {
+            showAns("rpAns", "الخدمة مش متاحة الآن، جرب بعد شوية", true);
+          }
+        };
+      },
+    },
+    ai: {
+      title: "🤖 ريكو AI",
+      html: `
+        <p class="muted">أنا ريكو، أجاوب عن بوت RICO والمطور بس.</p>
+        <textarea class="field" id="aiQ" placeholder="اسأل عن البوت..."></textarea>
+        <button class="main-btn" id="aiSend">اسأل 🤖</button>
+        <div class="answer" id="aiAns" style="display:none"></div>`,
+      bind() {
+        $("aiSend").onclick = async () => {
+          const q = $("aiQ").value.trim();
+          if (!q) return showAns("aiAns", "اكتب سؤالك أولاً", true);
+          try {
+            const res = await fetch(`${location.origin}/api/ai`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ message: q }),
+            });
+            const d = await res.json();
+            if (!res.ok || !d?.reply) throw new Error();
+            showAns("aiAns", d.reply, false);
+          } catch {
+            showAns("aiAns", "الذكاء الاصطناعي مش متاح الآن", true);
+          }
+        };
+      },
+    },
+    status: {
+      title: "📡 حالة",
+      html: `
+        <p class="muted">اكتب رقمك ونشوف حالة الربط</p>
+        <input class="field" id="stNum" type="tel" inputmode="numeric" dir="ltr" placeholder="249 ¦ 9xxxxxxxx">
+        <button class="main-btn" id="stCheck">فحص 🔍</button>
+        <div id="stBody" class="kv"></div>
+        <div class="row-btns">
+          <button class="danger" id="stDisc">قطع الاتصال🚮</button>
+          <button id="stRe">اعادة الاتصال 🔄</button>
+        </div>`,
+      bind() {
+        $("stCheck").onclick = () => checkStatus();
+        $("stDisc").onclick = () => { $("num").value = $("stNum").value; disconnect(); };
+        $("stRe").onclick = () => { $("num").value = $("stNum").value; closeSheet("panel"); openInstall(); install(); };
+      },
+    },
   };
 
-  watchTimer = setTimeout(step, 2500);
-}
-
-async function submit() {
-  const number = input.value.replace(/\D/g, "");
-
-  if (number.length < 8) {
-    msg("اكتب رقم صحيح بكود الدولة", "error");
-    return;
-  }
-
-  stopWatch();
-  btn.disabled = true;
-  btn.textContent = "جاري الفحص...";
-
-  try {
-    const { data: status } = await get("status", number);
-    if (status?.connected) {
-      clearCode(number);
-      code("");
-      msg("الرقم مربوط بالفعل", "error");
-      return;
+  async function checkStatus() {
+    const number = $("stNum").value.replace(/\D/g, "");
+    if (!number) return;
+    const body = $("stBody");
+    body.textContent = "";
+    try {
+      const { data } = await api("status", number, {}, 8000);
+      const rows = [
+        ["الرقم", number],
+        ["الحالة", data?.connected ? "البوت شغال عليه ✅" : "غير مرتبط ❌"],
+      ];
+      if (data?.linkedAt) rows.push(["مدة الربط", data.linkedAt]);
+      if (data?.messages != null) rows.push(["عدد الرسائل", data.messages]);
+      for (const [k, v] of rows) {
+        const row = document.createElement("div");
+        const a = document.createElement("span");
+        a.textContent = k;
+        const b = document.createElement("b");
+        b.textContent = v;
+        row.append(a, b);
+        body.append(row);
+      }
+    } catch {
+      showAns("stBody", "فشل فحص الحالة، أعد المحاولة", true);
     }
-
-    btn.textContent = "جاري طلب الكود...";
-    const { data } = await get("add", number, 25000);
-
-    if (data?.success && data.code) {
-      saveCode(number, data.code);
-      code(data.code);
-      msg("اضغط على الكود لنسخه - بانتظار الربط...", "ok");
-      startWatch(number);
-      return;
-    }
-
-    const old = data?.code ?? savedCode(number);
-    code(old);
-    msg(
-      old ? "ده الكود الحالي" : "جلسة الرقم مفتوحة، انتظر قليلًا",
-      old ? "ok" : "warn"
-    );
-    startWatch(number);
-  } catch {
-    const old = savedCode(number);
-    code(old);
-    msg(
-      old ? "ده الكود الحالي" : "فشل الاتصال، أعد المحاولة",
-      old ? "warn" : "error"
-    );
-    if (old) startWatch(number);
-  } finally {
-    btn.disabled = false;
-    btn.textContent = "طلب الكود";
-  }
-}
-
-async function copy() {
-  const text = codeEl.textContent;
-  if (!text) return;
-
-  try {
-    await navigator.clipboard.writeText(text);
-  } catch {
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand("copy");
-    ta.remove();
   }
 
-  msg("تم نسخ الكود - بانتظار الربط...", "ok");
-}
+  function showAns(id, text, isErr) {
+    const el = $(id);
+    el.textContent = text;
+    el.className = "answer " + (isErr ? "err" : "ok");
+    el.style.display = "block";
+  }
 
-btn.addEventListener("click", submit);
-input.addEventListener("keydown", e => {
-  if (e.key === "Enter") submit();
-});
-codeEl.addEventListener("click", copy);
-copyBtn.addEventListener("click", copy);
-document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible") refreshCount();
-});
+  function openPanel(key) {
+    const p = PANELS[key];
+    if (!p) return;
+    $("panelTitle").textContent = p.title;
+    $("panelBody").innerHTML = p.html;
+    p.bind();
+    $("panel").classList.remove("hidden");
+  }
 
-refreshCount();
-setInterval(refreshCount, 3000);
+  // ---------- الأحداث ----------
+  $("openInstall").onclick = openInstall;
+  $("startBtn").onclick = openInstall;
+  $("submitBtn").onclick = install;
+  $("copyBtn").onclick = copyCode;
+  $("codeBox").onclick = copyCode;
+  $("disconnectBtn").onclick = disconnect;
+  $("reconnectBtn").onclick = install;
+  $("num").addEventListener("input", refreshCountry);
+  $("num").addEventListener("keydown", e => { if (e.key === "Enter") install(); });
+  document.querySelectorAll("[data-close]").forEach(b => (b.onclick = () => closeSheet(b.dataset.close)));
+  document.querySelectorAll("[data-open]").forEach(b => (b.onclick = () => openPanel(b.dataset.open)));
+  refreshCountry();
+})();
