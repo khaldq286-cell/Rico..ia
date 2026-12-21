@@ -518,7 +518,7 @@ const buildHtml = async () => {
         <section class="box_reze">
             <img
                 class="hero-image"
-                src="${HERO}"
+                src="https://files.catbox.moe/kzrc73.jpg"
                 alt="RICO BOT"
             >
             <h2>RICO BOT Developers</h2>
@@ -527,62 +527,42 @@ const buildHtml = async () => {
 
         <section class="developers" aria-label="مطورو RICO BOT">
             <article class="box_dev">
-                <div class="dev-avatar" data-photo="${VA_IMG}" aria-label="صورة VA"><span>VA</span></div>
-                <h3>VA</h3>
-                <p class="dev-description">معملنا و المطور الاساسي لفيرم ورك مياو ساب 🌸
-</p>
+                <div class="dev-avatar" data-photo="https://files.catbox.moe/qo9xz6.jpg" aria-label="صورة RICO"><span>R</span></div>
+                <h3>RICO</h3>
+                <p class="dev-description" dir="auto">مالك RICO BOT وهو المطور الاول</p>
                 <div class="box_user_dev">
-                    <button class="copy-btn" type="button" title="نسخ بيانات التواصل" aria-label="نسخ بيانات VA">
+                    <button class="copy-btn" type="button" title="نسخ بيانات التواصل" aria-label="نسخ بيانات RICO">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>
                     </button>
-                    <span class="contact-name">@d.py</span>
-                    <span class="whatsapp-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.8 11.8 0 0 0 12.08 0C5.5 0 .15 5.35.15 11.93c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.81 1.49h.01c6.58 0 11.93-5.35 11.93-11.93a11.85 11.85 0 0 0-3.49-8.44ZM12.08 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.72.98.99-3.63-.24-.37a9.87 9.87 0 0 1-1.52-5.26c0-5.47 4.44-9.91 9.91-9.91a9.84 9.84 0 0 1 7.01 2.9 9.85 9.85 0 0 1 2.9 7.01c0 5.47-4.45 9.91-9.92 9.91Zm5.44-7.42c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.91-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.09 3.2 5.07 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
-                    </span>
-                </div>
-            </article>
-
-            <article class="box_dev">
-                <div class="dev-avatar" data-photo="${DA_IMG}" aria-label="صورة Da7oum"><span>D</span></div>
-                <h3>Da7oum</h3>
-                <p class="dev-description" dir="auto">عضو في RICO
-                و مطور من مطورين بوت ريكو</p>
-                <div class="box_user_dev">
-                    <button class="copy-btn" type="button" title="نسخ بيانات التواصل" aria-label="نسخ بيانات Da7oum">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>
-                    </button>
-                    <span class="contact-name">64661166666</span>
-                    <span class="whatsapp-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.8 11.8 0 0 0 12.08 0C5.5 0 .15 5.35.15 11.93c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.81 1.49h.01c6.58 0 11.93-5.35 11.93-11.93a11.85 11.85 0 0 0-3.49-8.44ZM12.08 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.72.98.99-3.63-.24-.37a9.87 9.87 0 0 1-1.52-5.26c0-5.47 4.44-9.91 9.91-9.91a9.84 9.84 0 0 1 7.01 2.9 9.85 9.85 0 0 1 2.9 7.01c0 5.47-4.45 9.91-9.92 9.91Zm5.44-7.42c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.91-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.09 3.2 5.07 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
-                    </span>
-                </div>
-            </article>
-
-            <article class="box_dev">
-                <div class="dev-avatar" data-photo="${MO_IMG}" aria-label="صورة Mohamed"><span>M</span></div>
-                <h3>Mohamed</h3>
-                <p class="dev-description" dir="auto">عضو في RICO
-                و مطور من مطورين بوت ريكو</p>
-                <div class="box_user_dev">
-                    <button class="copy-btn" type="button" title="نسخ بيانات التواصل" aria-label="نسخ بيانات Mohamed">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>
-                    </button>
-                    <span class="contact-name">@T7_14</span>
+                    <span class="contact-name">249926041710</span>
                     <span class="whatsapp-icon" aria-hidden="true">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.8 11.8 0 0 0 12.08 0C5.5 0 .15 5.35.15 11.93c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.81 1.49h.01c6.58 0 11.93-5.35 11.93-11.93a11.85 11.85 0 0 0-3.49-8.44ZM12.08 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.72.98.99-3.63-.24-.37a9.87 9.87 0 0 1-1.52-5.26c0-5.47 4.44-9.91 9.91-9.91a9.84 9.84 0 0 1 7.01 2.9 9.85 9.85 0 0 1 2.9 7.01c0 5.47-4.45 9.91-9.92 9.91Zm5.44-7.42c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.91-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.09 3.2 5.07 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
                     </span>
                 </div>
             </article>
             <article class="box_dev">
-                <div class="dev-avatar" data-photo="${DEX_IMG}" aria-label="صورة Dexter"><span>Dexter</span></div>
-                <h3>Dexter</h3>
-                <p class="dev-description" dir="auto">عضو في RICO
-                و مطور من مطورين بوت ريكو</p>
+                <div class="dev-avatar" data-photo="https://files.catbox.moe/oohill.jpg" aria-label="صورة BEKO"><span>B</span></div>
+                <h3>BEKO</h3>
+                <p class="dev-description" dir="auto">مـالكBEKO BOT ومطـور لـRICO BOT</p>
                 <div class="box_user_dev">
-                    <button class="copy-btn" type="button" title="نسخ بيانات التواصل" aria-label="نسخ بيانات Dexter">
+                    <button class="copy-btn" type="button" title="نسخ بيانات التواصل" aria-label="نسخ بيانات BEKO">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>
                     </button>
-                    <span class="contact-name">@navbare</span>
+                    <span class="contact-name">249115270167</span>
+                    <span class="whatsapp-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.8 11.8 0 0 0 12.08 0C5.5 0 .15 5.35.15 11.93c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.81 1.49h.01c6.58 0 11.93-5.35 11.93-11.93a11.85 11.85 0 0 0-3.49-8.44ZM12.08 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.72.98.99-3.63-.24-.37a9.87 9.87 0 0 1-1.52-5.26c0-5.47 4.44-9.91 9.91-9.91a9.84 9.84 0 0 1 7.01 2.9 9.85 9.85 0 0 1 2.9 7.01c0 5.47-4.45 9.91-9.92 9.91Zm5.44-7.42c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.91-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.09 3.2 5.07 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+                    </span>
+                </div>
+            </article>
+            <article class="box_dev">
+                <div class="dev-avatar" data-photo="https://files.catbox.moe/v8xzz4.jpg" aria-label="صورة SHADOW"><span>S</span></div>
+                <h3>SHADOW</h3>
+                <p class="dev-description" dir="auto">مـالكSHADOW BOT مطـور لـ RICO × BEKO</p>
+                <div class="box_user_dev">
+                    <button class="copy-btn" type="button" title="نسخ بيانات التواصل" aria-label="نسخ بيانات SHADOW">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>
+                    </button>
+                    <span class="contact-name">249993817201</span>
                     <span class="whatsapp-icon" aria-hidden="true">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.8 11.8 0 0 0 12.08 0C5.5 0 .15 5.35.15 11.93c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.81 1.49h.01c6.58 0 11.93-5.35 11.93-11.93a11.85 11.85 0 0 0-3.49-8.44ZM12.08 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.72.98.99-3.63-.24-.37a9.87 9.87 0 0 1-1.52-5.26c0-5.47 4.44-9.91 9.91-9.91a9.84 9.84 0 0 1 7.01 2.9 9.85 9.85 0 0 1 2.9 7.01c0 5.47-4.45 9.91-9.92 9.91Zm5.44-7.42c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.91-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.09 3.2 5.07 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
                     </span>
