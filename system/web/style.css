@@ -1,205 +1,77 @@
-const API = `${location.origin}/api/sub`;
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400..900&family=Shantell+Sans:wght@400..800&display=swap');
+:root{--bg:#0B0812;--card:rgba(20,12,30,.88);--line:#4A346E;--text:#F4F0FA;--muted:#B8ACC9;--blue:#38bdf8;--purple:#a855f7;--ok:#38E577;--bad:#FF4D6D;--yellow:#FACC15}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:"Cairo","Shantell Sans",sans-serif}
+body{background-image:url(https://files.catbox.moe/ua4kzd.jpg);background-size:cover;background-position:center;background-attachment:fixed;overflow-x:hidden;min-height:100dvh}
+.hidden{display:none!important}
+.muted{color:var(--muted);font-size:14px}
 
-const $ = id => document.getElementById(id);
-const input = $("num");
-const btn = $("submitBtn");
-const codeEl = $("codeBox");
-const copyBtn = $("copyBtn");
-const msgEl = $("statusMsg");
-const countEl = $("botsCount");
-const disconnectBtn = $("disconnectBtn");
+/* ---------- شاشة البداية ---------- */
+#splash{position:fixed;inset:0;background:var(--yellow);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;overflow:hidden;transition:opacity .5s}
+#splash.out{opacity:0;pointer-events:none}
+.swirl{position:absolute;border-radius:50%;border:14px dashed rgba(30,20,0,.22);animation:spin 3s linear infinite}
+.swirl.s1{width:340px;height:340px;top:-90px;left:-110px}
+.swirl.s2{width:260px;height:260px;bottom:-70px;right:-80px;animation-direction:reverse;animation-duration:2.4s}
+.swirl.s3{width:180px;height:180px;top:40%;left:60%;border-style:dotted;animation-duration:4s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sp-title{position:relative;font-family:"Shantell Sans",sans-serif;font-weight:800;font-size:44px;color:#1f1300;text-shadow:3px 3px 0 #fff7b0,6px 6px 0 #b45309;letter-spacing:2px}
+.sp-bar{position:relative;width:min(260px,70vw);height:12px;border-radius:99px;background:rgba(31,19,0,.25);overflow:hidden}
+.sp-bar i{display:block;height:100%;width:0;background:#1f1300;border-radius:99px;animation:load 5s linear forwards}
+@keyframes load{to{width:100%}}
+.sp-txt{position:relative;color:#1f1300;font-weight:700;font-size:14px}
 
-let watchToken = 0;
-let watchTimer = null;
+/* ---------- الترحيب ---------- */
+#welcome{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;animation:fadeUp .6s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#botImg{width:min(230px,58vw);height:min(230px,58vw);border-radius:50%;object-fit:cover;border:3px solid var(--purple);box-shadow:0 0 28px rgba(168,85,247,.55);animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.wel-title{font-family:"Shantell Sans",sans-serif;font-size:clamp(22px,6vw,30px);font-weight:800;color:#fde68a;text-shadow:0 0 14px rgba(250,204,21,.5)}
+.wel-sub{font-size:18px;font-weight:700;color:var(--muted)}
+.elec{margin-top:8px;padding:14px 22px;border-radius:14px;border:2px solid var(--blue);background:rgba(8,24,40,.85);color:#e0f2fe;font:inherit;font-weight:800;font-size:17px;cursor:pointer;animation:electric 1.4s ease-in-out infinite;transition:transform .15s}
+.elec:active{transform:scale(.97)}
+@keyframes electric{0%,100%{box-shadow:0 0 6px var(--blue),0 0 14px rgba(56,189,248,.5),inset 0 0 6px rgba(56,189,248,.35)}50%{box-shadow:0 0 16px var(--blue),0 0 34px rgba(56,189,248,.8),inset 0 0 12px rgba(56,189,248,.6)}}
 
-const url = (endpoint, number) => {
-  const q = new URLSearchParams({ t: Date.now() });
-  if (number) q.set("number", number);
-  return `${API}/${endpoint}?${q}`;
-};
+/* ---------- النوافذ ---------- */
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(5px);z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:12px;animation:fadeIn .25s ease both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.sheet-card{position:relative;width:100%;max-width:420px;max-height:92dvh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 18px 20px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.7)}
+.sheet-card h2{font-size:22px;font-weight:800;color:#e9d5ff}
+.x{position:absolute;top:10px;left:10px;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:rgba(74,52,110,.4);color:var(--text);font-size:15px;cursor:pointer}
+.country-box{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 14px;border-radius:12px;border:1px solid var(--blue);background:rgba(8,24,40,.6);font-weight:700;font-size:16px}
+#flag{font-size:22px}
+#num{width:100%;height:50px;border-radius:12px;border:1px solid var(--line);background:rgba(11,8,18,.7);color:var(--text);font:inherit;font-size:18px;text-align:center;letter-spacing:1px;outline:none}
+#num:focus{border-color:var(--ok);box-shadow:0 0 0 3px rgba(56,229,119,.2)}
+#num.bad{border-color:var(--bad)}
+.main-btn{width:100%;height:48px;border-radius:12px;border:1px solid #9b7bff;background:linear-gradient(180deg,#8b5cf6,#6d3fe0);color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 4px 0 #3b1f80}
+.main-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #3b1f80}
+.main-btn:disabled{opacity:.55;cursor:not-allowed}
+#statusLine{min-height:20px;font-weight:700}
+#statusLine.err{color:var(--bad)}
+#statusLine.ok{color:var(--ok)}
+.ring-wrap{position:relative;width:170px;height:170px}
+.ring{width:100%;height:100%;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:rgba(74,52,110,.5);stroke-width:8}
+.ring-fg{fill:none;stroke:url(#g1);stroke-width:8;stroke-linecap:round;stroke-dasharray:339.29;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear}
+.ring-time{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:#e9d5ff}
+.code{font-family:"Shantell Sans",monospace;font-size:30px;font-weight:800;letter-spacing:4px;direction:ltr;color:var(--ok);padding:10px 14px;border-radius:12px;border:1px dashed var(--ok);background:rgba(11,8,18,.7);cursor:pointer;min-width:200px}
+.ok-note{padding:12px;border-radius:14px;border:1px solid var(--ok);background:rgba(56,229,119,.08);color:#d1fae5;font-weight:700;line-height:1.7}
+.row-btns{display:flex;gap:10px;width:100%}
+.row-btns button{flex:1;height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(74,52,110,.55);color:var(--text);font:inherit;font-weight:800;cursor:pointer}
+.row-btns .danger{border-color:#fca5a5;background:rgba(239,68,68,.25)}
+.field{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(11,8,18,.7);color:var(--text);font:inherit;padding:10px 12px;outline:none}
+textarea.field{min-height:110px;resize:vertical}
+.answer{width:100%;padding:12px;border-radius:12px;background:rgba(11,8,18,.6);border:1px solid var(--line);text-align:right;line-height:1.7;font-weight:600}
+.answer.err{color:var(--bad);border-color:var(--bad)}
+.answer.ok{color:var(--ok);border-color:var(--ok)}
+.kv{width:100%;display:flex;flex-direction:column;gap:8px;text-align:right}
+.kv div{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:10px;background:rgba(11,8,18,.6);border:1px solid var(--line)}
 
-const msg = (text, type) => {
-  msgEl.textContent = text;
-  msgEl.className = `status-msg ${type}`;
-  msgEl.style.display = "block";
-};
+/* ---------- الشريط السفلي ---------- */
+.bottom-bar{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 20px));display:flex;gap:6px;padding:8px;border-radius:18px;background:rgba(20,12,30,.9);border:1px solid var(--line);box-shadow:0 10px 26px rgba(0,0,0,.6);z-index:40}
+.bottom-bar button{flex:1;height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(74,52,110,.35);color:var(--text);font:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.bottom-bar button:active{transform:translateY(2px)}
+#startBtn{background:linear-gradient(180deg,#8b5cf6,#6d3fe0);border-color:#9b7bff}
 
-const code = text => {
-  codeEl.textContent = text ?? "";
-  codeEl.style.display = text ? "block" : "none";
-  copyBtn.style.display = text ? "block" : "none";
-  disconnectBtn.style.display = text ? "block" : "none";
-};
-
-const get = async (endpoint, number = null, timeout = 15000) => {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), timeout);
-  try {
-    const res = await fetch(url(endpoint, number), {
-      cache: "no-store",
-      signal: ctrl.signal,
-    });
-    const text = await res.text();
-    return { ok: res.ok, data: text ? JSON.parse(text) : null };
-  } finally {
-    clearTimeout(timer);
-  }
-};
-
-const savedCode = n => sessionStorage.getItem(`rico_${n}`) ?? "";
-const saveCode = (n, c) => sessionStorage.setItem(`rico_${n}`, c);
-const clearCode = n => sessionStorage.removeItem(`rico_${n}`);
-
-async function refreshCount() {
-  if (!countEl) return;
-  try {
-    const { data } = await get("count", null, 8000);
-    countEl.textContent = data?.count ?? "-";
-  } catch {
-    countEl.textContent = "-";
-  }
-}
-
-function stopWatch() {
-  watchToken++;
-  clearTimeout(watchTimer);
-  watchTimer = null;
-}
-
-function startWatch(number) {
-  stopWatch();
-  const token = watchToken;
-
-  const step = async () => {
-    if (token !== watchToken) return;
-
-    try {
-      const { data } = await get("status", number, 8000);
-      if (data?.connected) {
-        stopWatch();
-        clearCode(number);
-        code("");
-        msg("تم الربط بنجاح", "ok");
-        refreshCount();
-        return;
-      }
-    } catch {}
-
-    if (token === watchToken) {
-      watchTimer = setTimeout(step, 2500);
-    }
-  };
-
-  watchTimer = setTimeout(step, 2500);
-}
-
-async function submit() {
-  const number = input.value.replace(/\D/g, "");
-
-  if (number.length < 8) {
-    msg("اكتب رقم صحيح بكود الدولة", "error");
-    return;
-  }
-
-  stopWatch();
-  btn.disabled = true;
-  btn.textContent = "جاري الفحص...";
-
-  try {
-    const { data: status } = await get("status", number);
-    if (status?.connected) {
-      clearCode(number);
-      code("");
-      msg("الرقم مربوط بالفعل", "error");
-      return;
-    }
-
-    btn.textContent = "جاري طلب الكود...";
-    const { data } = await get("add", number, 25000);
-
-    if (data?.success && data.code) {
-      saveCode(number, data.code);
-      code(data.code);
-      msg("اضغط على الكود لنسخه - بانتظار الربط...", "ok");
-      startWatch(number);
-      return;
-    }
-
-    const old = data?.code ?? savedCode(number);
-    code(old);
-    msg(
-      old ? "ده الكود الحالي" : "جلسة الرقم مفتوحة، انتظر قليلًا",
-      old ? "ok" : "warn"
-    );
-    startWatch(number);
-  } catch {
-    const old = savedCode(number);
-    code(old);
-    msg(
-      old ? "ده الكود الحالي" : "فشل الاتصال، أعد المحاولة",
-      old ? "warn" : "error"
-    );
-    if (old) startWatch(number);
-  } finally {
-    btn.disabled = false;
-    btn.textContent = "طلب الكود";
-  }
-}
-
-async function disconnect() {
-  const number = input.value.replace(/\D/g, "");
-  if (number.length < 8) {
-    msg("اكتب الرقم أول", "error");
-    return;
-  }
-  if (!confirm("تبي تقطع الاتصال للرقم ده؟")) return;
-
-  try {
-    const res = await fetch(`${API}/disconnect?number=${number}&t=${Date.now()}`, {
-      method: "POST",
-      cache: "no-store",
-    });
-    const data = await res.json().catch(() => null);
-    if (!res.ok || !data?.success) throw new Error();
-
-    stopWatch();
-    clearCode(number);
-    code("");
-    msg("تم قطع الاتصال", "ok");
-    refreshCount();
-  } catch {
-    msg("فشل قطع الاتصال، أعد المحاولة", "error");
-  }
-}
-
-async function copy() {
-  const text = codeEl.textContent;
-  if (!text) return;
-
-  try {
-    await navigator.clipboard.writeText(text);
-  } catch {
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand("copy");
-    ta.remove();
-  }
-
-  msg("تم نسخ الكود - بانتظار الربط...", "ok");
-}
-
-btn.addEventListener("click", submit);
-input.addEventListener("keydown", e => {
-  if (e.key === "Enter") submit();
-});
-codeEl.addEventListener("click", copy);
-copyBtn.addEventListener("click", copy);
-disconnectBtn.addEventListener("click", disconnect);
-document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible") refreshCount();
-});
-
-refreshCount();
-setInterval(refreshCount, 3000);
+#toast{position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-120px);background:rgba(20,12,30,.95);border:1px solid var(--purple);padding:10px 16px;border-radius:14px;z-index:99;transition:transform .25s;font-weight:700;max-width:90vw;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+#toast.bad{border-color:var(--bad)}
