@@ -1,10 +1,7 @@
 // قائمة أوامر RICO BOT
 const MENU_IMG = "https://raw.githubusercontent.com/MohamedVex/Lora-Upload1/main/uploads/1794253862863.jpg";
 const BOT_NAME = "RICO BOT";
-const TRIGGERS = [
-  ".menu", "menu", ".اوامر", "اوامر", ".الاوامر", "الاوامر",
-  ".قائمة", "قائمة", ".ريكو", "ريكو", ".ريكو بوت", "ريكو بوت",
-];
+const TRIGGERS = [".menu", ".اوامر", ".قائمة"];
 
 const CATEGORIES = [
   { n: 1, name: "التـحـمـيـل", key: "downloads", icon: "📂" },
