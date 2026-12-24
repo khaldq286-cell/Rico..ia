@@ -1,10 +1,10 @@
 (function () {
   const API = `${location.origin}/api/sub`;
   const $ = id => document.getElementById(id);
-  const CODE_SECONDS = 120;
+  const CODE_SECONDS = 60;
   const RING_C = 339.29;
 
-  // ---------- الدول العربية ----------
+  // ---------- الدول ----------
   const COUNTRIES = [
     { c: "249", n: "السودان", f: "🇸🇩" }, { c: "20", n: "مصر", f: "🇪🇬" },
     { c: "966", n: "السعودية", f: "🇸🇦" }, { c: "971", n: "الإمارات", f: "🇦🇪" },
@@ -18,36 +18,28 @@
     { c: "222", n: "موريتانيا", f: "🇲🇷" }, { c: "252", n: "الصومال", f: "🇸🇴" },
     { c: "253", n: "جيبوتي", f: "🇩🇯" }, { c: "269", n: "جزر القمر", f: "🇰🇲" },
   ];
-
-  function detectCountry(digits) {
-    let best = null;
-    for (const co of COUNTRIES) {
-      if (digits.startsWith(co.c) && (!best || co.c.length > best.c.length)) best = co;
-    }
-    return best;
-  }
-
-  function refreshCountry() {
-    const co = detectCountry($("num").value.replace(/\D/g, ""));
-    $("flag").textContent = co ? co.f : "🌍";
-    $("cname").textContent = co ? co.n : "دولة غير معروفة";
-    $("cname").style.color = co ? "" : "#FF4D6D";
-    $("num").classList.toggle("bad", !co);
-  }
+  const ccSel = $("cc");
+  COUNTRIES.forEach(co => {
+    const o = document.createElement("option");
+    o.value = co.c;
+    o.textContent = `${co.f} +${co.c}`;
+    ccSel.appendChild(o);
+  });
 
   // ---------- أدوات ----------
-  function toast(text, bad) {
-    const t = $("toast");
-    t.textContent = text;
-    t.className = "show" + (bad ? " bad" : "");
-    clearTimeout(toast.t);
-    toast.t = setTimeout(() => (t.className = ""), 2600);
-  }
+  const digitsOf = v => String(v || "").replace(/\D/g, "");
+  const fullNumber = () => ccSel.value + digitsOf($("num").value).replace(/^0+/, "");
 
-  function statusLine(text, type) {
+  function setStatus(text, type) {
     const s = $("statusLine");
     s.textContent = text || "";
-    s.className = type || "";
+    s.className = "muted small " + (type || "");
+  }
+
+  function showAnswer(id, text, isErr) {
+    const el = $(id);
+    el.textContent = text;
+    el.className = "answer " + (isErr ? "err" : "ok");
   }
 
   async function api(endpoint, number, opts = {}, timeout = 15000) {
@@ -68,15 +60,21 @@
     }
   }
 
-  // ---------- شاشة البداية ثم الترحيب ----------
-  const splash = $("splash");
+  // ---------- التنقل بين النوافذ ----------
+  function show(name) {
+    document.querySelectorAll(".win").forEach(s => s.classList.toggle("active", s.id === "tab-" + name));
+    document.querySelectorAll(".bottom button").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  document.querySelectorAll(".bottom button").forEach(b => (b.onclick = () => show(b.dataset.tab)));
+  document.querySelectorAll("[data-go]").forEach(b => (b.onclick = () => show(b.dataset.go)));
+
+  // شاشة البداية
   setTimeout(() => {
-    splash.classList.add("out");
-    setTimeout(() => {
-      splash.remove();
-      $("welcome").classList.remove("hidden");
-    }, 500);
-  }, 5000);
+    const sp = $("splash");
+    sp.classList.add("out");
+    setTimeout(() => sp.remove(), 600);
+  }, 2600);
 
   // ---------- التنصيب ----------
   let watchToken = 0;
@@ -90,16 +88,15 @@
     clearInterval(countdown);
   }
 
-  function saveCode(n, c) { try { sessionStorage.setItem(`rico_${n}`, c); } catch {} }
-  function savedCode(n) { try { return sessionStorage.getItem(`rico_${n}`) ?? ""; } catch { return ""; } }
-  function clearCode(n) { try { sessionStorage.removeItem(`rico_${n}`); } catch {} }
+  function saveCode(n, c) { try { sessionStorage.setItem("rico_" + n, c); } catch {} }
+  function savedCode(n) { try { return sessionStorage.getItem("rico_" + n) || ""; } catch { return ""; } }
+  function clearCode(n) { try { sessionStorage.removeItem("rico_" + n); } catch {} }
 
   function showCode(code, number) {
     $("codeBox").textContent = code || "";
     $("codeWrap").classList.toggle("hidden", !code);
     $("disconnectBtn").classList.toggle("hidden", !code);
-    if (!code) return;
-    startCountdown(number);
+    if (code) startCountdown(number);
   }
 
   function startCountdown(number) {
@@ -129,14 +126,14 @@
       if (token !== watchToken) return;
       try {
         const { data } = await api("status", number, {}, 8000);
-        if (data?.connected) {
+        if (data && data.connected) {
           stopWatch();
           clearCode(number);
           $("codeWrap").classList.add("hidden");
           $("okNote").classList.remove("hidden");
           $("reconnectBtn").classList.remove("hidden");
           $("disconnectBtn").classList.remove("hidden");
-          statusLine("تم الربط بنجاح", "ok");
+          setStatus("تم الربط بنجاح ✅", "ok");
           return;
         }
       } catch {}
@@ -146,75 +143,74 @@
   }
 
   async function install() {
-    const number = $("num").value.replace(/\D/g, "");
-    if (!detectCountry(number) || number.length < 9) {
-      statusLine("اكتب رقم صحيح بكود الدولة", "err");
+    const number = fullNumber();
+    if (number.length < 10) {
+      setStatus("اكتب رقم صحيح من غير الصفر", "bad");
       return;
     }
 
     stopWatch();
-    $("submitBtn").disabled = true;
+    $("installBtn").disabled = true;
     $("okNote").classList.add("hidden");
     $("reconnectBtn").classList.add("hidden");
     $("disconnectBtn").classList.add("hidden");
     $("codeWrap").classList.add("hidden");
 
     try {
-      statusLine("جاري الفحص...", "");
+      setStatus("جاري الفحص...");
       const { data: st } = await api("status", number);
-      if (st?.connected) {
-        statusLine("الرقم مربوط بالفعل", "err");
+      if (st && st.connected) {
+        setStatus("الرقم مربوط بالفعل", "bad");
         return;
       }
 
-      statusLine("جاري توليد كود الاقتران...", "");
+      setStatus("جاري توليد كود الاقتران...");
       const { data } = await api("add", number, {}, 25000);
-      if (data?.success && data.code) {
+      if (data && data.success && data.code) {
         saveCode(number, data.code);
         showCode(data.code, number);
-        statusLine("اضغط على الكود لنسخه، وبانتظار الربط...", "ok");
+        setStatus("اضغط على الكود لنسخه، وبانتظار الربط...", "ok");
         watchLink(number);
         return;
       }
 
-      const old = data?.code ?? savedCode(number);
+      const old = (data && data.code) || savedCode(number);
       if (old) {
         showCode(old, number);
-        statusLine("ده الكود الحالي", "ok");
-        watchLink(number);
+        setStatus("ده الكود الحالي", "ok");
       } else {
-        statusLine("جلسة الرقم مفتوحة، انتظر قليلاً", "");
-        watchLink(number);
+        setStatus("الجلسة مفتوحة، انتظر قليلاً");
       }
+      watchLink(number);
     } catch {
       const old = savedCode(number);
       if (old) {
         showCode(old, number);
-        statusLine("ده الكود الحالي", "");
+        setStatus("ده الكود الحالي");
         watchLink(number);
       } else {
-        statusLine("فشل الاتصال، أعد المحاولة", "err");
+        setStatus("فشل الاتصال، أعد المحاولة", "bad");
       }
     } finally {
-      $("submitBtn").disabled = false;
+      $("installBtn").disabled = false;
     }
   }
 
   async function disconnect() {
-    const number = $("num").value.replace(/\D/g, "");
-    if (!number) return statusLine("اكتب الرقم أولاً", "err");
+    const number = fullNumber();
+    if (!number) return setStatus("اكتب الرقم أولاً", "bad");
     if (!confirm("تبي تقطع الاتصال للرقم ده؟")) return;
     try {
       const { data } = await api("disconnect", number, { method: "POST" }, 15000);
-      if (!data?.success) throw new Error();
+      if (!data || !data.success) throw new Error();
       stopWatch();
       clearCode(number);
       $("codeWrap").classList.add("hidden");
       $("okNote").classList.add("hidden");
       $("reconnectBtn").classList.remove("hidden");
-      statusLine("تم قطع الاتصال", "ok");
+      setStatus("تم قطع الاتصال ✅", "ok");
     } catch {
-      statusLine("فشل قطع الاتصال، أعد المحاولة", "err");
+      setStatus("فشل قطع الاتصال، أعد المحاولة", "bad");
     }
   }
 
@@ -224,208 +220,135 @@
     try {
       await navigator.clipboard.writeText(text);
     } catch {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      ta.remove();
+      window.prompt("انسخ الكود:", text);
     }
-    toast("تم نسخ الكود ✅");
+    $("copyBtn").textContent = "✅ تم النسخ";
+    setTimeout(() => ($("copyBtn").textContent = "📋 نسخ الكود"), 1500);
   }
 
-  function openInstall() {
-    $("install").classList.remove("hidden");
-    $("num").focus();
-  }
-
-  function closeSheet(id) {
-    $(id).classList.add("hidden");
-  }
-
-  // ---------- الشريط السفلي ----------
-  const PANELS = {
-    report: {
-      title: "📝 ابلاغ",
-      html: `
-        <p class="muted">مرحبا بك في RICO BOT، هل لديك مشكلة؟</p>
-        <p class="muted">اترك رقم هاتفك ليتواصل المطور معك</p>
-        <div class="num-row">
-          <input class="field cc" id="rpCc" type="tel" inputmode="numeric" dir="ltr" value="249" aria-label="رمز الدولة">
-          <input class="field" id="rpNum" type="tel" inputmode="numeric" dir="ltr" placeholder="9xxxxxxxx" aria-label="الرقم">
-        </div>
-        <button class="main-btn" id="rpCheck">فحص رقمي 🍷</button>
-        <div id="rpChk" class="chk hidden"></div>
-        <textarea class="field" id="rpMsg" placeholder="أدخل بلاغك (مثال: البوت مش مشغال معاي...)"></textarea>
-        <button class="main-btn" id="rpSend">إرسال البلاغ 📝</button>
-        <div class="answer" id="rpAns" style="display:none"></div>`,
-      bind() {
-        const fullNumber = () =>
-          ($("rpCc").value.replace(/\D/g, "") + $("rpNum").value.replace(/\D/g, ""));
-
-        // إرسال بلاغ أو شكوى للسيرفر
-        async function sendReport(phone, message, type) {
-          const res = await fetch(`${location.origin}/api/report`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ phone, message, type }),
-          });
-          if (!res.ok) throw new Error();
-        }
-
-        // فحص الحظر
-        $("rpCheck").onclick = async () => {
-          const number = fullNumber();
-          const box = $("rpChk");
-          if (!detectCountry(number) || number.length < 9) {
-            return showAns("rpAns", "اكتب رقم صحيح بكود الدولة", true);
-          }
-          box.className = "chk";
-          box.innerHTML = "<div class=\"muted\">جاري فحص الرقم... 🔍</div>";
-          try {
-            const { data } = await api("check", number, {}, 10000);
-            if (data?.blocked) {
-              box.className = "chk blocked";
-              box.innerHTML = `
-                <div class="bad-x" aria-hidden="true">✕</div>
-                <p>هذا الرقم قد تم حظره من استخدام البوت</p>
-                <div class="row-btns">
-                  <button id="rpComplain">إرسال شكوى</button>
-                  <button id="rpCancel" class="danger">إلغاء</button>
-                </div>`;
-              $("rpCancel").onclick = () => { box.className = "chk hidden"; box.innerHTML = ""; };
-              $("rpComplain").onclick = async () => {
-                try {
-                  await sendReport(number, "شكوى حظر الرقم", "complaint");
-                  box.innerHTML = "<p>تم إرسال الشكوى ✅ سوف نعلمك لماذا تم حظر رقمك خلال 24 ساعة، وقد يصلك الرد كإشعار بعد يوم أو أسبوع.</p>";
-                } catch {
-                  showAns("rpAns", "فشل إرسال الشكوى، جرب بعد شوية", true);
-                }
-              };
-            } else {
-              box.className = "chk ok";
-              box.innerHTML = "<div>الرقم غير محظور ✅ اكمل بلاغك بالأسفل</div>";
-            }
-          } catch {
-            box.className = "chk hidden";
-            box.innerHTML = "";
-            showAns("rpAns", "فشل فحص الرقم، أعد المحاولة", true);
-          }
-        };
-
-        // إرسال البلاغ
-        $("rpSend").onclick = async () => {
-          const phone = fullNumber();
-          const msg = $("rpMsg").value.trim();
-          if (!phone || !msg) return showAns("rpAns", "اكتب رقمك وبلاغك أولاً", true);
-          try {
-            await sendReport(phone, msg, "report");
-            showAns("rpAns", "تم إرسال البلاغ، المطور بيرد عليك قريباً ✅", false);
-          } catch {
-            showAns("rpAns", "الخدمة مش متاحة الآن، جرب بعد شوية", true);
-          }
-        };
-      },
-    },
-    ai: {
-      title: "🤖 ريكو AI",
-      html: `
-        <p class="muted">أنا ريكو، أجاوب عن بوت RICO والمطور بس.</p>
-        <textarea class="field" id="aiQ" placeholder="اسأل عن البوت..."></textarea>
-        <button class="main-btn" id="aiSend">اسأل 🤖</button>
-        <div class="answer" id="aiAns" style="display:none"></div>`,
-      bind() {
-        $("aiSend").onclick = async () => {
-          const q = $("aiQ").value.trim();
-          if (!q) return showAns("aiAns", "اكتب سؤالك أولاً", true);
-          try {
-            const res = await fetch(`${location.origin}/api/ai`, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ message: q }),
-            });
-            const d = await res.json();
-            if (!res.ok || !d?.reply) throw new Error();
-            showAns("aiAns", d.reply, false);
-          } catch {
-            showAns("aiAns", "الذكاء الاصطناعي مش متاح الآن", true);
-          }
-        };
-      },
-    },
-    status: {
-      title: "📡 حالة",
-      html: `
-        <p class="muted">اكتب رقمك ونشوف حالة الربط</p>
-        <input class="field" id="stNum" type="tel" inputmode="numeric" dir="ltr" placeholder="249 ¦ 9xxxxxxxx">
-        <button class="main-btn" id="stCheck">فحص 🔍</button>
-        <div id="stBody" class="kv"></div>
-        <div class="row-btns">
-          <button class="danger" id="stDisc">قطع الاتصال🚮</button>
-          <button id="stRe">اعادة الاتصال 🔄</button>
-        </div>`,
-      bind() {
-        $("stCheck").onclick = () => checkStatus();
-        $("stDisc").onclick = () => { $("num").value = $("stNum").value; disconnect(); };
-        $("stRe").onclick = () => { $("num").value = $("stNum").value; closeSheet("panel"); openInstall(); install(); };
-      },
-    },
-  };
-
-  async function checkStatus() {
-    const number = $("stNum").value.replace(/\D/g, "");
-    if (!number) return;
-    const body = $("stBody");
-    body.textContent = "";
-    try {
-      const { data } = await api("status", number, {}, 8000);
-      const rows = [
-        ["الرقم", number],
-        ["الحالة", data?.connected ? "البوت شغال عليه ✅" : "غير مرتبط ❌"],
-      ];
-      if (data?.linkedAt) rows.push(["مدة الربط", data.linkedAt]);
-      if (data?.messages != null) rows.push(["عدد الرسائل", data.messages]);
-      for (const [k, v] of rows) {
-        const row = document.createElement("div");
-        const a = document.createElement("span");
-        a.textContent = k;
-        const b = document.createElement("b");
-        b.textContent = v;
-        row.append(a, b);
-        body.append(row);
-      }
-    } catch {
-      showAns("stBody", "فشل فحص الحالة، أعد المحاولة", true);
-    }
-  }
-
-  function showAns(id, text, isErr) {
-    const el = $(id);
-    el.textContent = text;
-    el.className = "answer " + (isErr ? "err" : "ok");
-    el.style.display = "block";
-  }
-
-  function openPanel(key) {
-    const p = PANELS[key];
-    if (!p) return;
-    $("panelTitle").textContent = p.title;
-    $("panelBody").innerHTML = p.html;
-    p.bind();
-    $("panel").classList.remove("hidden");
-  }
-
-  // ---------- الأحداث ----------
-  $("openInstall").onclick = openInstall;
-  $("startBtn").onclick = openInstall;
-  $("submitBtn").onclick = install;
+  $("installBtn").onclick = install;
+  $("reconnectBtn").onclick = install;
+  $("disconnectBtn").onclick = disconnect;
   $("copyBtn").onclick = copyCode;
   $("codeBox").onclick = copyCode;
-  $("disconnectBtn").onclick = disconnect;
-  $("reconnectBtn").onclick = install;
-  $("num").addEventListener("input", refreshCountry);
   $("num").addEventListener("keydown", e => { if (e.key === "Enter") install(); });
-  document.querySelectorAll("[data-close]").forEach(b => (b.onclick = () => closeSheet(b.dataset.close)));
-  document.querySelectorAll("[data-open]").forEach(b => (b.onclick = () => openPanel(b.dataset.open)));
-  refreshCountry();
+
+  // ---------- الذكاء الاصطناعي ----------
+  const FAQ = {
+    "كيف أربط البوت؟": "ادخل تبويب التنصيب، اكتب رقمك، واضغط ربط. بعدين أدخل الكود في واتساب: الأجهزة المرتبطة ← ربط برقم الهاتف.",
+    "الكود ما شغال": "الكود بيقعد 60 ثانية. لو انتهى، اضغط ربط مرة تانية عشان يجيك كود جديد، وأدخلو بسرعة.",
+    "البوت مجاني؟": "البوت بيشتغل بحدود الاستضافة. للتفاصيل تواصل مع المطور من تبويب بلاغ.",
+  };
+  const FALLBACK = "أنا RICO AI، أجاوب عن البوت والتنصيب بس. اسألني عن الربط أو الكود.";
+
+  function addMsg(text, who) {
+    const d = document.createElement("div");
+    d.className = "msg " + who;
+    d.textContent = text;
+    $("chatLog").appendChild(d);
+    $("chatLog").scrollTop = $("chatLog").scrollHeight;
+  }
+
+  async function askAI(q) {
+    if (!q) return;
+    addMsg(q, "me");
+    $("aiQ").value = "";
+    try {
+      const res = await fetch(`${location.origin}/api/ai`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: q }),
+      });
+      const d = await res.json();
+      if (!res.ok || !d || !d.reply) throw new Error();
+      addMsg(d.reply, "bot");
+    } catch {
+      addMsg(FAQ[q] || FALLBACK, "bot");
+    }
+  }
+
+  $("aiSend").onclick = () => askAI($("aiQ").value.trim());
+  $("aiQ").addEventListener("keydown", e => { if (e.key === "Enter") askAI($("aiQ").value.trim()); });
+  document.querySelectorAll(".chip").forEach(c => (c.onclick = () => askAI(c.dataset.q)));
+
+  // ---------- بلاغ ----------
+  async function sendReport(phone, message, type) {
+    const res = await fetch(`${location.origin}/api/report`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ phone, message, type }),
+    });
+    if (!res.ok) throw new Error();
+  }
+
+  $("rCheck").onclick = async () => {
+    const phone = digitsOf($("rPhone").value);
+    const box = $("rChk");
+    if (phone.length < 10) return showAnswer("rAns", "اكتب رقمك مع رمز الدولة", true);
+    box.className = "chk";
+    box.textContent = "جاري فحص الرقم... 🔍";
+    try {
+      const { data } = await api("check", phone, {}, 10000);
+      if (data && data.blocked) {
+        box.className = "chk blocked";
+        box.innerHTML = `<div class="bad-x">✕</div><p>هذا الرقم قد تم حظره من استخدام البوت</p>`;
+        const btn = document.createElement("button");
+        btn.className = "btn-main";
+        btn.textContent = "إرسال شكوى";
+        btn.onclick = async () => {
+          try {
+            await sendReport(phone, "شكوى حظر الرقم", "complaint");
+            box.innerHTML = "<p>تم إرسال الشكوى ✅ سوف نعلمك لماذا تم حظر رقمك خلال 24 ساعة، وقد يصلك الرد كإشعار بعد يوم أو أسبوع.</p>";
+          } catch {
+            showAnswer("rAns", "فشل إرسال الشكوى، جرب بعد شوية", true);
+          }
+        };
+        box.appendChild(btn);
+      } else {
+        box.className = "chk ok";
+        box.textContent = "الرقم غير محظور ✅ اكمل بلاغك بالأسفل";
+      }
+    } catch {
+      box.className = "chk hidden";
+      showAnswer("rAns", "فشل فحص الرقم، أعد المحاولة", true);
+    }
+  };
+
+  $("rSend").onclick = async () => {
+    const phone = digitsOf($("rPhone").value);
+    const msg = $("rMsg").value.trim();
+    if (!phone || !msg) return showAnswer("rAns", "اكتب رقمك وبلاغك أولاً", true);
+    try {
+      await sendReport(phone, msg, "report");
+      showAnswer("rAns", "تم إرسال البلاغ، المطور بيرد عليك قريباً ✅", false);
+      $("rMsg").value = "";
+    } catch {
+      showAnswer("rAns", "الخدمة مش متاحة الآن، جرب بعد شوية", true);
+    }
+  };
+
+  // ---------- الموسيقى ----------
+  // عدّل القائمة دي: كل أغنية { title: "الاسم", src: "رابط أو مسار الملف" }
+  const SONGS = [
+    { title: "الأغنية 1", src: "music/song1.mp3" },
+    { title: "الأغنية 2", src: "music/song2.mp3" },
+    { title: "الأغنية 3", src: "music/song3.mp3" },
+    { title: "الأغنية 4", src: "music/song4.mp3" },
+    { title: "الأغنية 5", src: "music/song5.mp3" },
+    { title: "الأغنية 6", src: "music/song6.mp3" },
+  ];
+  const player = $("player");
+  const songList = $("songList");
+  SONGS.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.className = "song";
+    b.textContent = `▶ ${s.title}`;
+    b.onclick = () => {
+      document.querySelectorAll(".song").forEach(x => x.classList.remove("on"));
+      b.classList.add("on");
+      player.src = s.src;
+      player.play().catch(() => {});
+    };
+    songList.appendChild(b);
+  });
 })();
