@@ -128,6 +128,13 @@ const handler = async (m, { conn, args, command, cli }) => {
               merchant_url: "https://whatsapp.com/channel/0029VbEATWdHgZWfwMtoip0V",
             },
           },
+          {
+            name: "quick_reply",
+            params: {
+              display_text: "تنصيب البوت",
+              id: ".تنصيب",
+            },
+          },
         ],
         mentions: [m.sender],
         contextInfo: cli?.config?.info?.channel,
