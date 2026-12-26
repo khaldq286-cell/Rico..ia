@@ -338,6 +338,8 @@
     { title: "الأغنية 4", src: "music/song4.mp3" },
     { title: "الأغنية 5", src: "music/song5.mp3" },
     { title: "الأغنية 6", src: "music/song6.mp3" },
+    { title: "الأغنية 7", src: "music/song7.mp3" },
+    { title: "الأغنية 8", src: "music/song8.mp3" },
   ];
 
   const player = $("player");
@@ -471,7 +473,39 @@
     g.stroke();
   }
 
-  const STYLES = [styleMagnet, styleBars, styleRings, styleWave, styleParticles, styleSpiral];
+  // 7) كرات نيون تدور وتكبر مع كل نبضة
+  function styleOrbs(w, h, t) {
+    const cx = w / 2, cy = h / 2, N = 24, R = Math.min(w, h) * 0.3;
+    for (let i = 0; i < N; i++) {
+      const v = freq[i * 2 % freq.length] / 255;
+      const a = (i / N) * Math.PI * 2 + t * 0.0004;
+      const x = cx + Math.cos(a) * R;
+      const y = cy + Math.sin(a) * R;
+      const rad = 3 + v * 14;
+      g.shadowBlur = 16;
+      g.shadowColor = `hsl(${180 + i * 6}, 100%, 60%)`;
+      g.fillStyle = `hsla(${180 + i * 6}, 100%, ${55 + v * 25}%, ${0.5 + v * 0.5})`;
+      g.beginPath();
+      g.arc(x, y, rad, 0, Math.PI * 2);
+      g.fill();
+    }
+    g.shadowBlur = 0;
+  }
+
+  // 8) مرآة صوتية: أعمدة من النص لفوق ولتحت
+  function styleMirror(w, h) {
+    const N = 48, bw = w / N, mid = h / 2;
+    for (let i = 0; i < N; i++) {
+      const v = freq[i % freq.length] / 255;
+      const bh = v * mid * 0.95;
+      g.fillStyle = `hsla(${320 + v * 60}, 95%, ${50 + v * 20}%, 0.9)`;
+      g.fillRect(i * bw + 2, mid - bh, bw - 4, bh);
+      g.fillRect(i * bw + 2, mid, bw - 4, bh);
+    }
+  }
+
+  // كل أغنية (8 أغاني) ليها شكل خاص
+  const STYLES = [styleMagnet, styleBars, styleRings, styleWave, styleParticles, styleSpiral, styleOrbs, styleMirror];
 
   function draw(t) {
     const w = canvas.clientWidth, h = canvas.clientHeight;
