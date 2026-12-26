@@ -1,6 +1,6 @@
 (function () {
   const API = `${location.origin}/api/sub`;
-  const $ = id => document.getElementById(id);
+  const $ = (id) => document.getElementById(id);
   const CODE_SECONDS = 60;
   const RING_C = 339.29;
 
@@ -19,7 +19,7 @@
     { c: "253", n: "جيبوتي", f: "🇩🇯" }, { c: "269", n: "جزر القمر", f: "🇰🇲" },
   ];
   const ccSel = $("cc");
-  COUNTRIES.forEach(co => {
+  COUNTRIES.forEach((co) => {
     const o = document.createElement("option");
     o.value = co.c;
     o.textContent = `${co.f} +${co.c}`;
@@ -27,13 +27,13 @@
   });
 
   // ---------- أدوات ----------
-  const digitsOf = v => String(v || "").replace(/\D/g, "");
+  const digitsOf = (v) => String(v || "").replace(/\D/g, "");
   const fullNumber = () => ccSel.value + digitsOf($("num").value).replace(/^0+/, "");
 
   function setStatus(text, type) {
     const s = $("statusLine");
     s.textContent = text || "";
-    s.className = "muted small " + (type || "");
+    s.className = "small " + (type || "muted");
   }
 
   function showAnswer(id, text, isErr) {
@@ -60,21 +60,22 @@
     }
   }
 
-  // ---------- التنقل بين النوافذ ----------
+  // ---------- التنقل ----------
   function show(name) {
-    document.querySelectorAll(".win").forEach(s => s.classList.toggle("active", s.id === "tab-" + name));
-    document.querySelectorAll(".bottom button").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+    document.querySelectorAll(".win").forEach((s) => s.classList.toggle("active", s.id === "tab-" + name));
+    document.querySelectorAll(".bottom button").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
     window.scrollTo({ top: 0, behavior: "smooth" });
+    if (name === "music") resizeViz();
   }
-  document.querySelectorAll(".bottom button").forEach(b => (b.onclick = () => show(b.dataset.tab)));
-  document.querySelectorAll("[data-go]").forEach(b => (b.onclick = () => show(b.dataset.go)));
+  document.querySelectorAll(".bottom button").forEach((b) => (b.onclick = () => show(b.dataset.tab)));
+  document.querySelectorAll("[data-go]").forEach((b) => (b.onclick = () => show(b.dataset.go)));
 
   // شاشة البداية
   setTimeout(() => {
     const sp = $("splash");
     sp.classList.add("out");
     setTimeout(() => sp.remove(), 600);
-  }, 2600);
+  }, 1900);
 
   // ---------- التنصيب ----------
   let watchToken = 0;
@@ -96,10 +97,10 @@
     $("codeBox").textContent = code || "";
     $("codeWrap").classList.toggle("hidden", !code);
     $("disconnectBtn").classList.toggle("hidden", !code);
-    if (code) startCountdown(number);
+    if (code) startCountdown();
   }
 
-  function startCountdown(number) {
+  function startCountdown() {
     clearInterval(countdown);
     let left = CODE_SECONDS;
     const fg = $("ringFg");
@@ -164,7 +165,7 @@
         return;
       }
 
-      setStatus("جاري توليد كود الاقتران...");
+      setStatus("جاري توليد رمز الاقتران...");
       const { data } = await api("add", number, {}, 25000);
       if (data && data.success && data.code) {
         saveCode(number, data.code);
@@ -214,6 +215,7 @@
     }
   }
 
+  // النسخ يكون بالكود العادي (بدون أي زخرفة) عشان يتكتب في واتساب
   async function copyCode() {
     const text = $("codeBox").textContent;
     if (!text || text === "انتهى الكود") return;
@@ -231,13 +233,13 @@
   $("disconnectBtn").onclick = disconnect;
   $("copyBtn").onclick = copyCode;
   $("codeBox").onclick = copyCode;
-  $("num").addEventListener("keydown", e => { if (e.key === "Enter") install(); });
+  $("num").addEventListener("keydown", (e) => { if (e.key === "Enter") install(); });
 
-  // ---------- الذكاء الاصطناعي ----------
+  // ---------- AI RICO ----------
   const FAQ = {
     "كيف أربط البوت؟": "ادخل تبويب التنصيب، اكتب رقمك، واضغط ربط. بعدين أدخل الكود في واتساب: الأجهزة المرتبطة ← ربط برقم الهاتف.",
-    "الكود ما شغال": "الكود بيقعد 60 ثانية. لو انتهى، اضغط ربط مرة تانية عشان يجيك كود جديد، وأدخلو بسرعة.",
-    "البوت مجاني؟": "البوت بيشتغل بحدود الاستضافة. للتفاصيل تواصل مع المطور من تبويب بلاغ.",
+    "الكود ما شغال": "الكود بيقعد 60 ثانية. لو انتهى، اضغط ربط مرة تانية عشان يجيك كود جديد، وأدخله بسرعة.",
+    "البوت مجاني؟": "البوت بيشتغل بحدود الاستضافة. للتفاصيل تواصل مع المطور من تبويب فحص.",
   };
   const FALLBACK = "أنا RICO AI، أجاوب عن البوت والتنصيب بس. اسألني عن الربط أو الكود.";
 
@@ -268,10 +270,10 @@
   }
 
   $("aiSend").onclick = () => askAI($("aiQ").value.trim());
-  $("aiQ").addEventListener("keydown", e => { if (e.key === "Enter") askAI($("aiQ").value.trim()); });
-  document.querySelectorAll(".chip").forEach(c => (c.onclick = () => askAI(c.dataset.q)));
+  $("aiQ").addEventListener("keydown", (e) => { if (e.key === "Enter") askAI($("aiQ").value.trim()); });
+  document.querySelectorAll(".chip").forEach((c) => (c.onclick = () => askAI(c.dataset.q)));
 
-  // ---------- بلاغ ----------
+  // ---------- فحص + بلاغ ----------
   async function sendReport(phone, message, type) {
     const res = await fetch(`${location.origin}/api/report`, {
       method: "POST",
@@ -298,7 +300,7 @@
         btn.onclick = async () => {
           try {
             await sendReport(phone, "شكوى حظر الرقم", "complaint");
-            box.innerHTML = "<p>تم إرسال الشكوى ✅ سوف نعلمك لماذا تم حظر رقمك خلال 24 ساعة، وقد يصلك الرد كإشعار بعد يوم أو أسبوع.</p>";
+            box.innerHTML = "<p>تم إرسال الشكوى ✅ سوف نعلمك لماذا تم حظر رقمك خلال 24 ساعة.</p>";
           } catch {
             showAnswer("rAns", "فشل إرسال الشكوى، جرب بعد شوية", true);
           }
@@ -306,7 +308,7 @@
         box.appendChild(btn);
       } else {
         box.className = "chk ok";
-        box.textContent = "الرقم غير محظور ✅ اكمل بلاغك بالأسفل";
+        box.textContent = "الرقم غير محظور ✅ تقدر تكمل بلاغك تحت";
       }
     } catch {
       box.className = "chk hidden";
@@ -327,8 +329,8 @@
     }
   };
 
-  // ---------- الموسيقى ----------
-  // عدّل القائمة دي: كل أغنية { title: "الاسم", src: "رابط أو مسار الملف" }
+  // ---------- الموسيقى + الفيجوال ----------
+  // كل أغنية ليها شكل خاص في الفيجوال (style = رقم الأغنية - 1)
   const SONGS = [
     { title: "الأغنية 1", src: "music/song1.mp3" },
     { title: "الأغنية 2", src: "music/song2.mp3" },
@@ -337,18 +339,177 @@
     { title: "الأغنية 5", src: "music/song5.mp3" },
     { title: "الأغنية 6", src: "music/song6.mp3" },
   ];
+
   const player = $("player");
   const songList = $("songList");
+  const canvas = $("viz");
+  const g = canvas.getContext("2d");
+  let audioCtx = null;
+  let analyser = null;
+  let freq = null;
+  let wave = null;
+  let rafId = null;
+  let current = 0;
+  let particles = [];
+
+  function resizeViz() {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = Math.max(1, rect.width * dpr);
+    canvas.height = Math.max(1, rect.height * dpr);
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener("resize", resizeViz);
+
+  function ensureAudio() {
+    if (audioCtx) return;
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = audioCtx.createMediaElementSource(player);
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 256;
+    freq = new Uint8Array(analyser.frequencyBinCount);
+    wave = new Uint8Array(analyser.fftSize);
+    src.connect(analyser);
+    analyser.connect(audioCtx.destination);
+  }
+
+  // 1) الكهرومغناطيس: خطوط طالعة وداخلة زي المزنبات
+  function styleMagnet(w, h, t, amp) {
+    const cx = w / 2, cy = h / 2, base = Math.min(w, h) * 0.18, N = 72;
+    for (let i = 0; i < N; i++) {
+      const a = (i / N) * Math.PI * 2;
+      const v = freq[i % freq.length] / 255;
+      const spring = Math.sin(t * 0.005 + i * 0.35);
+      const r0 = base - 14 + spring * 10;
+      const r1 = base + v * Math.min(w, h) * 0.32 + spring * 12 + amp * 10;
+      g.strokeStyle = `hsl(${260 + v * 80}, 95%, ${55 + v * 20}%)`;
+      g.lineWidth = 2;
+      g.beginPath();
+      g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
+      g.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
+      g.stroke();
+    }
+  }
+
+  // 2) أعمدة صوتية من تحت
+  function styleBars(w, h) {
+    const N = 40, bw = w / N;
+    for (let i = 0; i < N; i++) {
+      const v = freq[i] / 255;
+      const bh = v * h * 0.9;
+      g.fillStyle = `hsl(${200 + v * 100}, 90%, 60%)`;
+      g.fillRect(i * bw + 2, h - bh, bw - 4, bh);
+    }
+  }
+
+  // 3) حلقات نابضة
+  function styleRings(w, h) {
+    let bass = 0;
+    for (let i = 0; i < 6; i++) bass += freq[i];
+    bass = bass / 6 / 255;
+    g.lineWidth = 2;
+    for (let i = 0; i < 6; i++) {
+      const r = 14 + i * 12 + bass * 40 * (i + 1) / 6;
+      g.strokeStyle = `hsla(${190 + i * 25}, 95%, 60%, ${0.9 - i * 0.12})`;
+      g.beginPath();
+      g.arc(w / 2, h / 2, r, 0, Math.PI * 2);
+      g.stroke();
+    }
+  }
+
+  // 4) موجة خطية
+  function styleWave(w, h) {
+    g.lineWidth = 2.5;
+    g.strokeStyle = "#38bdf8";
+    g.beginPath();
+    const step = w / wave.length;
+    for (let i = 0; i < wave.length; i++) {
+      const y = (wave[i] / 255) * h;
+      i === 0 ? g.moveTo(0, y) : g.lineTo(i * step, y);
+    }
+    g.stroke();
+  }
+
+  // 5) جزيئات تنفجر مع النبض
+  function styleParticles(w, h) {
+    let bass = 0;
+    for (let i = 0; i < 4; i++) bass += freq[i];
+    bass = bass / 4 / 255;
+    if (bass > 0.55 && Math.random() < 0.6) {
+      for (let k = 0; k < 6; k++) {
+        const a = Math.random() * Math.PI * 2;
+        const s = 1 + Math.random() * 3;
+        particles.push({ x: w / 2, y: h / 2, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1 });
+      }
+    }
+    particles = particles.filter((p) => p.life > 0);
+    particles.forEach((p) => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.life -= 0.02;
+      g.fillStyle = `hsla(300, 90%, 70%, ${p.life})`;
+      g.beginPath();
+      g.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+      g.fill();
+    });
+  }
+
+  // 6) حلزون يتوسع مع الصوت
+  function styleSpiral(w, h) {
+    const cx = w / 2, cy = h / 2;
+    g.lineWidth = 2;
+    g.beginPath();
+    for (let i = 0; i < 180; i++) {
+      const a = i * 0.14;
+      const v = freq[i % freq.length] / 255;
+      const r = 3 + i * 0.6 * (0.6 + v);
+      const x = cx + Math.cos(a) * r;
+      const y = cy + Math.sin(a) * r;
+      i === 0 ? g.moveTo(x, y) : g.lineTo(x, y);
+    }
+    g.strokeStyle = "#a855f7";
+    g.stroke();
+  }
+
+  const STYLES = [styleMagnet, styleBars, styleRings, styleWave, styleParticles, styleSpiral];
+
+  function draw(t) {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    g.clearRect(0, 0, w, h);
+    if (!analyser) return;
+    analyser.getByteFrequencyData(freq);
+    analyser.getByteTimeDomainData(wave);
+    let amp = 0;
+    for (let i = 0; i < freq.length; i++) amp += freq[i];
+    amp = amp / freq.length / 255;
+    STYLES[current % STYLES.length](w, h, t, amp);
+    if (!player.paused) rafId = requestAnimationFrame(draw);
+    else rafId = null;
+  }
+
+  player.addEventListener("play", () => {
+    ensureAudio();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    resizeViz();
+    if (!rafId) rafId = requestAnimationFrame(draw);
+  });
+  player.addEventListener("pause", () => { /* الرسم يقف تلقائياً */ });
+
   SONGS.forEach((s, i) => {
     const b = document.createElement("button");
     b.className = "song";
     b.textContent = `▶ ${s.title}`;
     b.onclick = () => {
-      document.querySelectorAll(".song").forEach(x => x.classList.remove("on"));
+      current = i;
+      particles = [];
+      document.querySelectorAll(".song").forEach((x) => x.classList.remove("on"));
       b.classList.add("on");
+      $("nowTitle").textContent = `الآن: ${s.title}`;
       player.src = s.src;
       player.play().catch(() => {});
     };
     songList.appendChild(b);
   });
+
+  resizeViz();
 })();
