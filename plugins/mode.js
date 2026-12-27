@@ -58,3 +58,5 @@ handler.canUse = (m, isOwner) => {
 
 handler.command = ["وضع", "mode"];
 handler.owner = true;
+
+export default handler;
