@@ -33,7 +33,8 @@ const handler = async (m, { conn, args, command, cli }) => {
     [12, "『✦』الـبـوتـات الـفـرعـي『✦』", "sub", "♥️"],
     [13, "『✦』الـمـعـلـومـات『✦』", "info", "ℹ️"],
     [14, "『✦』الـجـيـف『✦』", "gif", "🎞️"],
-    [15, "『✦』كـل الأوامـر『✦』", "all", "🪻"],
+    [15, "『✦』وضع_البوت『✦』", "mode", "⚙️"],
+    [16, "『✦』كـل الأوامـر『✦』", "all", "🪻"],
   ];
 
   const CATEGORY_ALIASES = {
@@ -87,7 +88,7 @@ const handler = async (m, { conn, args, command, cli }) => {
         title: "🪻 ~ الاقـسـام ~ 🪻",
         rows: CATEGORIES.map((c) => ({
           title: `${c[0]} ⟐ ${c[1]} ${c[3]}`,
-          description: `↳ اضغط لعرض ${c[2] === "all" ? "جميع أوامر البوت" : `أوامر قسم ${c[1]}`}`,
+          description: c[2] === "mode" ? "اضغط هنا لعرض الاوامر" : `↳ اضغط لعرض ${c[2] === "all" ? "جميع أوامر البوت" : `أوامر قسم ${c[1]}`}`,
           id: `.${command} ${c[0]}`,
         })),
       },
@@ -124,8 +125,8 @@ const handler = async (m, { conn, args, command, cli }) => {
             name: "cta_url",
             params: {
               display_text: "القناة",
-              url: "https://whatsapp.com/channel/0029VbEATWdHgZWfwMtoip0V",
-              merchant_url: "https://whatsapp.com/channel/0029VbEATWdHgZWfwMtoip0V",
+              url: "https://whatsapp.com/channel/0029Vb9Zc2JHltYAB5phWT46",
+              merchant_url: "https://whatsapp.com/channel/0029Vb9Zc2JHltYAB5phWT46",
             },
           },
           {
@@ -145,6 +146,43 @@ const handler = async (m, { conn, args, command, cli }) => {
   }
 
   const cat = getCat(selected);
+  if (cat && cat[2] === "mode") {
+    const modeText = `˚.𖦹 ⋅━ׄ━ׄ━ׄ━ׄ┄ׅ━ׄ ˹⚙️˼ ━ׄ┄ׅ━ׄ━ׄ━ׄ━ׄ⋅ 𖦹.˚
+   ⪩ *وضع_البوت* ⪨
+˚.𖦹 ⋅━ׄ━ׄ━ׄ━ׄ┄ׅ━ׄ ˹⚙️˼ ━ׄ┄ׅ━ׄ━ׄ━ׄ━ׄ⋅ 𖦹.˚
+
+هـل تـريد ان يڪـون الـبوت خـاص بك او لا تـريد اسـتخدامه هنا اختار من الزرار
+
+🌎 *الجميع*
+الكل يقدر يستخدم البوت سواء قروب او خاص
+
+🔒 *انا فقط*
+لصحاب البوت
+
+🔒 *القفل هنا فقط*
+في الشات الخاص او القروب
+
+🎉 *فتح هنا*
+فتح في هذا القروب او الخاص`;
+
+    await conn.buttonV3(
+      m.chat,
+      {
+        text: modeText,
+        footer: "𝐫𝐢𝐜𝐨 ⇆ 𝐛𝐲 : 𝐑𝐈𝐂𝐎",
+        buttons: [
+          { name: "quick_reply", params: { display_text: "🌎 الجميع", id: ".وضع الجميع" } },
+          { name: "quick_reply", params: { display_text: "🔒 انا فقط", id: ".وضع انا" } },
+          { name: "quick_reply", params: { display_text: "🔒 القفل هنا فقط", id: ".وضع القفل" } },
+          { name: "quick_reply", params: { display_text: "🎉 فتح هنا", id: ".وضع فتح" } },
+        ],
+        mentions: [m.sender],
+        contextInfo: cli?.config?.info?.channel,
+      },
+      { quoted: status },
+    );
+    return;
+  }
   if (!cat) {
     await conn.sendMessage(
       m.chat,
