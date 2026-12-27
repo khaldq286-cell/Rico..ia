@@ -49,6 +49,8 @@ const client = new Client({
 
 const { config } = client;
 
+const CHANNEL_JID = "120363433249155546@newsletter";
+
 config.info = {
   nameBot: "𝐑𝐈𝐂𝐎 𝐁𝐎𝐓",
   title: "𝐑𝐈𝐂𝐎 𝐁𝐎𝐓 — 𝐏𝐎𝐖𝐄𝐑𝐄𝐃 𝐁𝐘 𝐌𝐄𝐎𝐖𝐒𝐀𝐁 𝐅𝐫𝐚𝐦𝐞𝐰𝐨𝐫𝐤",
@@ -56,14 +58,14 @@ config.info = {
     isForwarded: true,
     forwardingScore: 1,
     forwardedNewsletterMessageInfo: {
-      newsletterJid: "120363431565816695@newsletter",
-      newsletterName: "🇸🇩 𝐑𝐈𝐂𝐎 ☬ 𝐁𝐄𝐊𝐎 ☬ 𝐒𝐇𝐀𝐃𝐎𝐖 𝐁𝐎𝐓 🇸🇩",
+      newsletterJid: CHANNEL_JID,
+      newsletterName: "𝑹𝑰𝑪𝑶 ✘ 𝑺𝑯𝑨𝑫𝑶𝑾 𝑩𝑶𝑻",
       serverMessageId: 0,
     },
   },
   newsletter: {
-    name: "🇸🇩 𝐑𝐈𝐂𝐎 ☬ 𝐁𝐄𝐊𝐎 ☬ 𝐒𝐇𝐀𝐃𝐎𝐖 𝐁𝐎𝐓 🇸🇩",
-    jid: "120363431565816695@newsletter",
+    name: "𝑹𝑰𝑪𝑶 ✘ 𝑺𝑯𝑨𝑫𝑶𝑾 𝑩𝑶𝑻",
+    jid: CHANNEL_JID,
   },
   images: [
     "https://files.catbox.moe/g2ghts.jpg",
@@ -98,7 +100,7 @@ plugins.notification(notifications);
 
 /* ========== Starting & Server ======== */
 
-const CHANNEL_INVITE = "0029VbEATWdHgZWfwMtoip0V";
+const CHANNEL_INVITE = "0029Vb9Zc2JHltYAB5phWT46";
 
 const start = async () => {
   await client.connect();
