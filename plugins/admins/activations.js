@@ -1,3 +1,5 @@
+const LINK_REGEX = /(https?:\/\/|chat\.whatsapp\.com\/|whatsapp\.com\/channel\/)\S+/i;
+
 const handler = async (m, { conn, command, args }) => {
   const group = global.db?.groups?.[m.chat] || {};
   if (!global.db.groups) global.db.groups = {};
@@ -94,14 +96,14 @@ const handler = async (m, { conn, command, args }) => {
     global.db.users[mentioned].banned = true;
     global.saveDB();
 
-    await conn.sendMessage(m.chat, { 
+    await conn.sendMessage(m.chat, {
       text: `*⪩ تـم الـحـظـر ↯ •*\n` +
             `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
             `⦑ ➊ ⦒ ⦂ الـمـسـتـخـدم ↜ ⟦ @${mentioned.split('@')[0]} ⟧\n` +
             `⦑ ➋ ⦒ ⦂ الـحـالـة ↜ ⟦ مـحـظـور 🚫 ⟧\n\n` +
             `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-            `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`, 
-      mentions: [mentioned] 
+            `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`,
+      mentions: [mentioned]
     }, { quoted: m });
     return;
   }
@@ -120,18 +122,41 @@ const handler = async (m, { conn, command, args }) => {
       global.db.users[mentioned].banned = false;
       global.saveDB();
     }
-    
-    await conn.sendMessage(m.chat, { 
+
+    await conn.sendMessage(m.chat, {
       text: `*⪩ تـم فـك الـحـظـر ↯ •*\n` +
             `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
             `⦑ ➊ ⦒ ⦂ الـمـسـتـخـدم ↜ ⟦ @${mentioned.split('@')[0]} ⟧\n` +
             `⦑ ➋ ⦒ ⦂ الـحـالـة ↜ ⟦ مـفـعـول ✅ ⟧\n\n` +
             `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-            `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`, 
-      mentions: [mentioned] 
+            `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`,
+      mentions: [mentioned]
     }, { quoted: m });
     return;
   }
+};
+
+// Runs on every message (before commands) to delete links when no_links is on.
+// Assumes the loader calls handler.before and provides isAdmin / isBotAdmin / isOwner.
+handler.before = async (m, { conn, isAdmin, isBotAdmin, isOwner }) => {
+  if (!m.isGroup) return false;
+  if (!global.db?.groups?.[m.chat]?.no_links) return false;
+  if (m.fromMe || isAdmin || isOwner) return false;
+  if (!isBotAdmin) return false;
+
+  const text = m.text || m.body || "";
+  if (!LINK_REGEX.test(text)) return false;
+
+  try {
+    await conn.sendMessage(m.chat, { delete: m.key });
+    await conn.sendMessage(m.chat, {
+      text: `🚫 @${m.sender.split("@")[0]} الروابط ممنوعة في هذا القروب`,
+      mentions: [m.sender],
+    });
+  } catch (e) {
+    console.error("no_links delete failed:", e.message);
+  }
+  return true;
 };
 
 handler.command = ["التفعيلات", "بان", "فك_بان"];
