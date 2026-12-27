@@ -7,7 +7,7 @@ let handler = async (m, { conn, text, command, usedPrefix }) => {
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
       `⦑ ➊ ⦒ ⦂ تأكد إن البوتات الفرعية متصلة\n\n` +
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+      `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`
     );
 
   if (!text || !text.trim())
@@ -17,7 +17,7 @@ let handler = async (m, { conn, text, command, usedPrefix }) => {
       `⦑ ➊ ⦒ ⦂ .${command} ↜ ⟦ رابط_القناة | الإيموجي ⟧\n` +
       `⦑ ➋ ⦒ ⦂ مثال ↜ ⟦ .${command} https://whatsapp.com/channel/0029Vb3UUKz3QxS3bgWmTc3x/220 | ❤️ ⟧\n\n` +
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+      `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`
     );
 
   const parts = text.split('|').map(p => p.trim());
@@ -31,7 +31,7 @@ let handler = async (m, { conn, text, command, usedPrefix }) => {
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
       `⦑ ➊ ⦒ ⦂ تأكد إن الرابط بالشكل ده ↜ ⟦ https://whatsapp.com/channel/CODE/ID ⟧\n\n` +
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+      `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`
     );
 
   const channelCode = match[1];
@@ -44,7 +44,7 @@ let handler = async (m, { conn, text, command, usedPrefix }) => {
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
       `⦑ ➊ ⦒ ⦂ ضيف بوت فرعي الأول\n\n` +
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+      `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`
     );
 
   const statusMsg = await m.reply(`⏳ جاري التفاعل بـ ${emoji} من ${subs_.length} حساب...`);
@@ -81,7 +81,7 @@ let handler = async (m, { conn, text, command, usedPrefix }) => {
   for (const r of results)
     report += r.success ? `✅ ${r.phone || r.id}\n` : `❌ ${r.phone || r.id} — ${r.error}\n`;
   report += `\n── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n`;
-  report += `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`;
+  report += `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`;
 
   try {
     await conn.sendMessage(m.chat, { text: report, edit: statusMsg.key });
