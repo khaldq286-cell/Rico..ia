@@ -7,7 +7,7 @@ let handler = async (m, { conn, text, command }) => {
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
       `⦑ ➊ ⦒ ⦂ .${command} ↜ ⟦ رد على استيكر ⟧\n\n` +
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+      `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`
     );
 
   if (!/webp/.test(m.quoted.mimetype || ''))
@@ -16,7 +16,7 @@ let handler = async (m, { conn, text, command }) => {
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
       `⦑ ➊ ⦒ ⦂ تأكد إن الملف استيكر WebP\n\n` +
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+      `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`
     );
 
   try {
@@ -30,7 +30,7 @@ let handler = async (m, { conn, text, command }) => {
         `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
         `⦑ ➊ ⦒ ⦂ النوع ↜ ⟦ استيكر ← فيديو ⟧\n\n` +
         `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-        `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+        `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`
     }, { quoted: m });
   } catch (e) {
     await conn.sendMessage(m.chat, {
@@ -39,7 +39,7 @@ let handler = async (m, { conn, text, command }) => {
         `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
         `⦑ ➊ ⦒ ⦂ ${e.message}\n\n` +
         `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-        `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+        `> ⦂ 𝐫𝐢𝐜𝐨 ↚ 𝐛𝐲 : 𝐑𝐈𝐂𝐎 ╷`
     }, { quoted: m });
   }
 };
