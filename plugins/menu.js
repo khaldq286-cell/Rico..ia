@@ -125,8 +125,8 @@ const handler = async (m, { conn, args, command, cli }) => {
             name: "cta_url",
             params: {
               display_text: "القناة",
-              url: "https://whatsapp.com/channel/0029Vb9Zc2JHltYAB5phWT46",
-              merchant_url: "https://whatsapp.com/channel/0029Vb9Zc2JHltYAB5phWT46",
+              url: "https://whatsapp.com/channel/0029Vb9eFmiA89MZHptYWM37",
+              merchant_url: "https://whatsapp.com/channel/0029Vb9eFmiA89MZHptYWM37",
             },
           },
           {
