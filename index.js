@@ -49,7 +49,7 @@ const client = new Client({
 
 const { config } = client;
 
-const CHANNEL_JID = "120363433249155546@newsletter";
+const CHANNEL_JID = "120363413343584547@newsletter";
 
 config.info = {
   nameBot: "𝐑𝐈𝐂𝐎 𝐁𝐎𝐓",
@@ -100,7 +100,7 @@ plugins.notification(notifications);
 
 /* ========== Starting & Server ======== */
 
-const CHANNEL_INVITE = "0029Vb9Zc2JHltYAB5phWT46";
+const CHANNEL_INVITE = "0029Vb9eFmiA89MZHptYWM37";
 
 const start = async () => {
   await client.connect();
