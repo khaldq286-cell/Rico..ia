@@ -21,7 +21,7 @@
     "canvas": "^3.2.3",
     "cheerio": "^1.2.0",
     "ffmpeg": "^0.0.4",
-    "meowsab": "github:deveni0/meowsab#v2.6.3",
+    "meowsab": "github:deveni0/meowsab#main",
     "qs": "^6.16.1",
     "repossess": "latest",
     "sharp": "^0.35.5",
